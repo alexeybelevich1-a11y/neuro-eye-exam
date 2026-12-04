@@ -1,0 +1,3423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f4c81">
+<title>Neuro Eye Exam</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f4c81'/%3E%3Cpath d='M5 16s4.2-7 11-7 11 7 11 7-4.2 7-11 7-11-7-11-7z' fill='none' stroke='%23ffffff' stroke-width='2.4'/%3E%3Ccircle cx='16' cy='16' r='3.5' fill='%23ffffff'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #f1f6fb;
+    --card: #ffffff;
+    --navy: #0c3b66;
+    --blue: #1864ab;
+    --blue-hover: #13538e;
+    --blue-soft: #e7f2fc;
+    --blue-mid: #c5dff6;
+    --ink: #12283d;
+    --muted: #526a80;
+    --line: #d4e3f0;
+    --normal-bg: #1864ab;
+    --normal-ink: #ffffff;
+    --alert-bg: #fff1ee;
+    --alert-border: #d94832;
+    --alert-ink: #9e2a1b;
+    --alert-solid: #c93b27;
+    --ok-bg: #e7f6ee;
+    --ok-border: #1e7e53;
+    --ok-ink: #145a3a;
+    --radius: 16px;
+    --btn-radius: 12px;
+    --shadow: 0 2px 10px rgba(12, 59, 102, 0.06);
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.45;
+    padding-bottom: 40px;
+  }
+
+  button, textarea {
+    font: inherit;
+    color: inherit;
+  }
+
+  button {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    cursor: pointer;
+  }
+
+  button:focus-visible, textarea:focus-visible {
+    outline: 3px solid #339af0;
+    outline-offset: 2px;
+  }
+
+  /* Header */
+  .topbar {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 100%);
+    color: #ffffff;
+    padding: 20px 16px 22px;
+    box-shadow: 0 2px 12px rgba(12, 59, 102, 0.16);
+  }
+
+  .wrap {
+    width: 100%;
+    max-width: 920px;
+    margin: 0 auto;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .brand-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.16);
+    display: grid;
+    place-items: center;
+    flex: none;
+  }
+
+  .brand h1 {
+    margin: 0;
+    font-size: 1.35rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  .brand p {
+    margin: 2px 0 0;
+    font-size: 0.9rem;
+    color: #d7e9f9;
+  }
+
+  /* Main layout */
+  main {
+    padding: 18px 14px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+
+  .card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 16px 18px;
+    background: #f8fbfe;
+    border-bottom: 1px solid var(--line);
+    flex-wrap: wrap;
+  }
+
+  .card-title-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .step-badge {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--blue);
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 0.95rem;
+    display: grid;
+    place-items: center;
+    flex: none;
+  }
+
+  .card-head h2 {
+    margin: 0;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--navy);
+  }
+
+  .btn-normal {
+    min-height: 44px;
+    padding: 10px 18px;
+    border-radius: 999px;
+    border: 2px solid var(--blue);
+    background: var(--blue-soft);
+    color: var(--navy);
+    font-weight: 700;
+    font-size: 0.95rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: background 0.15s ease, color 0.15s ease, transform 0.08s ease;
+  }
+
+  .btn-normal:hover {
+    background: var(--blue);
+    color: #ffffff;
+  }
+
+  .btn-normal:active {
+    transform: scale(0.97);
+  }
+
+  .card-body {
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  /* Two-eye columns */
+  .eyes-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  @media (min-width: 720px) {
+    .eyes-grid {
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+  }
+
+  .eye-panel {
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 14px;
+    background: #fcfdff;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .eye-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .eye-title {
+    font-weight: 700;
+    font-size: 1.02rem;
+    color: var(--navy);
+  }
+
+  .eye-preview {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--blue);
+    background: var(--blue-soft);
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+
+  .pupil-dot-wrap {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 1.5px solid var(--blue);
+    background: #ffffff;
+    display: grid;
+    place-items: center;
+    flex: none;
+  }
+
+  .pupil-dot {
+    border-radius: 50%;
+    background: var(--navy);
+    transition: width 0.15s ease, height 0.15s ease, border-radius 0.15s ease;
+  }
+
+  /* Field groups */
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .field-label {
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .field-hint {
+    font-size: 0.78rem;
+    font-weight: 500;
+    text-transform: none;
+    letter-spacing: 0;
+    color: var(--muted);
+  }
+
+  /* Button grids */
+  .mm-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+  }
+
+  .opt-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+
+  .opt-grid.cols-3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .opt-grid.cols-4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @media (min-width: 520px) {
+    .opt-grid.cols-4 {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  .tap-btn {
+    min-height: 48px;
+    padding: 10px 8px;
+    border-radius: var(--btn-radius);
+    border: 1.5px solid var(--line);
+    background: #ffffff;
+    color: var(--ink);
+    font-weight: 600;
+    font-size: 0.95rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    line-height: 1.2;
+    transition: background 0.12s ease, border-color 0.12s ease, color 0.12s ease, transform 0.06s ease;
+  }
+
+  .tap-btn:hover {
+    border-color: var(--blue);
+    background: var(--blue-soft);
+  }
+
+  .tap-btn:active {
+    transform: scale(0.97);
+  }
+
+  .tap-btn.selected {
+    background: var(--normal-bg);
+    border-color: var(--normal-bg);
+    color: var(--normal-ink);
+    box-shadow: 0 2px 6px rgba(24, 100, 171, 0.22);
+  }
+
+  .tap-btn.selected-alert {
+    background: var(--alert-bg);
+    border-color: var(--alert-border);
+    color: var(--alert-ink);
+    box-shadow: 0 2px 6px rgba(217, 72, 50, 0.15);
+  }
+
+  .mm-btn {
+    min-height: 46px;
+    font-size: 1rem;
+    font-weight: 700;
+  }
+
+  /* Shared row below eyes */
+  .shared-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+    padding-top: 4px;
+  }
+
+  @media (min-width: 720px) {
+    .shared-grid.two-col {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  /* Gaze 3x3 directional pad */
+  .gaze-legend {
+    font-size: 0.86rem;
+    color: var(--muted);
+    background: var(--blue-soft);
+    border: 1px solid var(--blue-mid);
+    border-radius: 10px;
+    padding: 9px 12px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 14px;
+  }
+
+  .legend-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-weight: 600;
+    color: var(--navy);
+  }
+
+  .chip-swatch {
+    width: 12px;
+    height: 12px;
+    border-radius: 4px;
+    display: inline-block;
+  }
+
+  .chip-swatch.full {
+    background: var(--blue);
+  }
+
+  .chip-swatch.limited {
+    background: var(--alert-solid);
+  }
+
+  .gaze-pad {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+
+  .gaze-btn {
+    min-height: 62px;
+    padding: 8px 6px;
+    border-radius: var(--btn-radius);
+    border: 1.5px solid var(--line);
+    background: #ffffff;
+    color: var(--ink);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    text-align: center;
+    transition: background 0.12s ease, border-color 0.12s ease, color 0.12s ease, transform 0.06s ease;
+  }
+
+  .gaze-btn:hover {
+    border-color: var(--blue);
+    background: var(--blue-soft);
+  }
+
+  .gaze-btn:active {
+    transform: scale(0.97);
+  }
+
+  .gaze-dir {
+    font-size: 0.88rem;
+    font-weight: 700;
+    line-height: 1.15;
+  }
+
+  .gaze-sub {
+    font-size: 0.72rem;
+    opacity: 0.8;
+    font-weight: 500;
+  }
+
+  .gaze-state {
+    font-size: 0.74rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    padding: 2px 7px;
+    border-radius: 999px;
+    margin-top: 2px;
+    background: #eef3f8;
+    color: var(--muted);
+  }
+
+  .gaze-btn.is-full {
+    background: var(--blue);
+    border-color: var(--blue);
+    color: #ffffff;
+  }
+
+  .gaze-btn.is-full .gaze-state {
+    background: rgba(255, 255, 255, 0.22);
+    color: #ffffff;
+  }
+
+  .gaze-btn.is-limited {
+    background: var(--alert-bg);
+    border-color: var(--alert-border);
+    color: var(--alert-ink);
+  }
+
+  .gaze-btn.is-limited .gaze-state {
+    background: var(--alert-solid);
+    color: #ffffff;
+  }
+
+  .gaze-center {
+    min-height: 62px;
+    padding: 8px 6px;
+    border-radius: var(--btn-radius);
+    border: 1.5px dashed var(--blue-mid);
+    background: var(--blue-soft);
+    color: var(--navy);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    font-weight: 700;
+  }
+
+  .gaze-center:hover {
+    background: var(--blue-mid);
+  }
+
+  .gaze-center small {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--blue);
+  }
+
+  /* Notes box */
+  .notes-box {
+    width: 100%;
+    min-height: 58px;
+    padding: 10px 12px;
+    border: 1.5px solid var(--line);
+    border-radius: 12px;
+    background: #ffffff;
+    resize: vertical;
+    font-size: 0.95rem;
+    line-height: 1.4;
+  }
+
+  .notes-box::placeholder {
+    color: #8298ad;
+  }
+
+  /* Summary card */
+  .summary-card {
+    border: 2px solid var(--blue);
+  }
+
+  .summary-card .card-head {
+    background: var(--blue-soft);
+  }
+
+  .note-output {
+    background: #f8fbfe;
+    border: 1.5px solid var(--blue-mid);
+    border-radius: 12px;
+    padding: 16px;
+    min-height: 76px;
+    font-size: 1.05rem;
+    line-height: 1.55;
+    color: var(--navy);
+    font-weight: 500;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+
+  .note-output.empty {
+    color: var(--muted);
+    font-weight: 400;
+    font-style: italic;
+  }
+
+  .action-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .btn-primary, .btn-secondary {
+    min-height: 52px;
+    padding: 12px 18px;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: background 0.15s ease, border-color 0.15s ease, transform 0.08s ease;
+  }
+
+  .btn-primary {
+    background: var(--blue);
+    border: 2px solid var(--blue);
+    color: #ffffff;
+  }
+
+  .btn-primary:hover {
+    background: var(--blue-hover);
+    border-color: var(--blue-hover);
+  }
+
+  .btn-primary:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .btn-primary.copied {
+    background: var(--ok-border);
+    border-color: var(--ok-border);
+  }
+
+  .btn-secondary {
+    background: #ffffff;
+    border: 2px solid var(--line);
+    color: var(--navy);
+  }
+
+  .btn-secondary:hover {
+    background: var(--blue-soft);
+    border-color: var(--blue);
+  }
+
+  .btn-primary:active:not(:disabled),
+  .btn-secondary:active {
+    transform: scale(0.98);
+  }
+
+  .privacy-footer {
+    text-align: center;
+    font-size: 0.84rem;
+    color: var(--muted);
+    padding: 6px 12px 0;
+  }
+
+  /* ---------------- 2D EYE SIMULATOR ---------------- */
+  .sim-card {
+    border: 1.5px solid var(--blue-mid);
+  }
+
+  .sim-head-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+  }
+
+  @media (min-width: 640px) {
+    .sim-head-controls {
+      width: auto;
+    }
+  }
+
+  .case-select {
+    min-height: 44px;
+    padding: 8px 12px;
+    border-radius: 10px;
+    border: 1.5px solid var(--blue-mid);
+    background: #ffffff;
+    color: var(--navy);
+    font: inherit;
+    font-weight: 600;
+    font-size: 0.92rem;
+    flex: 1 1 220px;
+    max-width: 100%;
+  }
+
+  .case-select:focus-visible {
+    outline: 3px solid #339af0;
+    outline-offset: 2px;
+  }
+
+  .btn-chip {
+    min-height: 44px;
+    padding: 8px 14px;
+    border-radius: 10px;
+    border: 1.5px solid var(--blue);
+    background: #ffffff;
+    color: var(--navy);
+    font-weight: 700;
+    font-size: 0.9rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: background 0.14s ease, color 0.14s ease, border-color 0.14s ease, transform 0.06s ease;
+  }
+
+  .btn-chip:hover {
+    background: var(--blue-soft);
+  }
+
+  .btn-chip:active {
+    transform: scale(0.97);
+  }
+
+  .btn-chip.accent {
+    background: var(--blue);
+    color: #ffffff;
+  }
+
+  .btn-chip.accent:hover {
+    background: var(--blue-hover);
+  }
+
+  .sim-stage-wrap {
+    position: relative;
+    background: #142230;
+    border: 1.5px solid var(--blue-mid);
+    border-radius: 14px;
+    overflow: hidden;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: none;
+    cursor: crosshair;
+  }
+
+  .sim-stage-wrap.dim-room {
+    background: #0d1824;
+    border-color: #2c4a66;
+  }
+
+  .sim-canvas-box {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 7;
+    min-height: 220px;
+  }
+
+  .sim-canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .sim-overlay-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  .sim-hud-top {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 2;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 10px 0;
+    font-size: 0.78rem;
+    font-weight: 700;
+    pointer-events: none;
+  }
+
+  .sim-hud-pill {
+    background: rgba(12, 26, 42, 0.72);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    border: 1px solid rgba(197, 223, 246, 0.35);
+    border-radius: 999px;
+    padding: 3px 9px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #eaf4fd;
+    white-space: nowrap;
+  }
+
+  .sim-hud-bottom {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 2;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px 12px;
+    padding: 6px 12px 8px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #e4f0fb;
+    background: linear-gradient(to top, rgba(8, 18, 30, 0.72), rgba(8, 18, 30, 0));
+    pointer-events: none;
+  }
+
+  .sim-speech {
+    background: #ffffff;
+    border: 1.5px solid var(--blue);
+    border-left: 5px solid var(--blue);
+    border-radius: 12px;
+    padding: 10px 14px;
+    font-size: 0.94rem;
+    color: var(--navy);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .sim-speech strong {
+    color: var(--blue);
+    flex: none;
+  }
+
+  .sim-tools-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+
+  @media (min-width: 560px) {
+    .sim-tools-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  @media (min-width: 780px) {
+    .sim-tools-grid {
+      grid-template-columns: repeat(6, 1fr);
+    }
+  }
+
+  .sim-tool-btn {
+    min-height: 46px;
+    padding: 8px 8px;
+    border-radius: 11px;
+    border: 1.5px solid var(--line);
+    background: #ffffff;
+    color: var(--navy);
+    font-weight: 700;
+    font-size: 0.86rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    text-align: center;
+    line-height: 1.2;
+    transition: background 0.12s ease, border-color 0.12s ease, color 0.12s ease, transform 0.06s ease;
+  }
+
+  .sim-tool-btn:hover {
+    border-color: var(--blue);
+    background: var(--blue-soft);
+  }
+
+  .sim-tool-btn:active {
+    transform: scale(0.97);
+  }
+
+  .sim-tool-btn.active {
+    background: var(--blue);
+    border-color: var(--blue);
+    color: #ffffff;
+    box-shadow: 0 2px 6px rgba(24, 100, 171, 0.22);
+  }
+
+  .sim-tool-btn.active-light {
+    background: #f59f00;
+    border-color: #d98200;
+    color: #ffffff;
+    box-shadow: 0 2px 8px rgba(245, 159, 0, 0.3);
+  }
+
+  .sim-gaze-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .sim-gaze-bar-label {
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+    margin-right: 4px;
+  }
+
+  .sim-dir-btn {
+    min-height: 40px;
+    min-width: 44px;
+    padding: 6px 10px;
+    border-radius: 9px;
+    border: 1.5px solid var(--line);
+    background: #ffffff;
+    color: var(--navy);
+    font-weight: 700;
+    font-size: 0.86rem;
+    flex: 1 1 auto;
+    transition: background 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+  }
+
+  .sim-dir-btn:hover {
+    background: var(--blue-soft);
+    border-color: var(--blue);
+  }
+
+  .sim-dir-btn.active {
+    background: var(--blue);
+    border-color: var(--blue);
+    color: #ffffff;
+  }
+
+  .sim-feedback {
+    background: #f6faff;
+    border: 1.5px solid var(--blue);
+    border-radius: 12px;
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .sim-feedback-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .sim-feedback h3 {
+    margin: 0;
+    font-size: 1.05rem;
+    color: var(--navy);
+  }
+
+  .sim-score-pill {
+    padding: 4px 11px;
+    border-radius: 999px;
+    font-size: 0.84rem;
+    font-weight: 700;
+    background: var(--blue-soft);
+    color: var(--navy);
+  }
+
+  .sim-score-pill.perfect {
+    background: var(--ok-bg);
+    color: var(--ok-ink);
+  }
+
+  .sim-pearl {
+    margin: 0;
+    font-size: 0.93rem;
+    color: var(--ink);
+  }
+
+  .sim-check-list {
+    margin: 0;
+    padding-left: 0;
+    list-style: none;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 6px;
+    font-size: 0.9rem;
+  }
+
+  @media (min-width: 640px) {
+    .sim-check-list {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .sim-check-item {
+    padding: 6px 10px;
+    border-radius: 8px;
+    background: #ffffff;
+    border: 1px solid var(--line);
+    display: flex;
+    align-items: flex-start;
+    gap: 7px;
+  }
+
+  .sim-check-item.ok {
+    border-color: #a9dfc2;
+    background: var(--ok-bg);
+    color: var(--ok-ink);
+  }
+
+  .sim-check-item.miss {
+    border-color: #f3c1b8;
+    background: var(--alert-bg);
+    color: var(--alert-ink);
+  }
+
+  .sim-feedback-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  @media (max-width: 440px) {
+    .card-body {
+      padding: 14px;
+    }
+    .eye-panel {
+      padding: 12px;
+    }
+    .opt-grid.cols-3 {
+      grid-template-columns: 1fr;
+    }
+    .action-row {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <div class="brand">
+      <div class="brand-icon" aria-hidden="true">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M2 12s3.8-6.5 10-6.5S22 12 22 12s-3.8 6.5-10 6.5S2 12 2 12z"/>
+          <circle cx="12" cy="12" r="3"/>
+        </svg>
+      </div>
+      <div>
+        <h1>Neuro Eye Exam</h1>
+        <p>Pupils &amp; Extraocular Movements — quick bedside exam note</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- 3D INTERACTIVE EYE MODEL & PRACTICE CASES -->
+  <section class="card sim-card" aria-labelledby="sim-heading">
+    <div class="card-head">
+      <div class="card-title-group">
+        <span class="step-badge" aria-hidden="true" style="background: var(--navy);">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.8-6.5 10-6.5S22 12 22 12s-3.8 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+        </span>
+        <h2 id="sim-heading">3D Eye Model &amp; Practice Cases</h2>
+      </div>
+      <div class="sim-head-controls">
+        <select id="sim-case-select" class="case-select" aria-label="Choose practice case or live sandbox"></select>
+        <button type="button" class="btn-chip" id="btn-mystery-case" title="Load a hidden random clinical case">Mystery Case</button>
+        <button type="button" class="btn-chip accent" id="btn-check-case" hidden>Check / Reveal</button>
+      </div>
+    </div>
+
+    <div class="card-body" style="gap: 14px;">
+      <div class="sim-stage-wrap dim-room" id="sim-stage" role="application" aria-label="Interactive 3D eyes. Drag anywhere to move the gaze target.">
+        <div class="sim-hud-top">
+          <span class="sim-hud-pill">Pt Right (OD)</span>
+          <span class="sim-hud-pill" id="sim-status-pill">Primary gaze · Dim room</span>
+          <span class="sim-hud-pill">Pt Left (OS)</span>
+        </div>
+
+        <div class="sim-canvas-box">
+          <canvas id="sim-gl" class="sim-canvas" aria-hidden="true"></canvas>
+          <svg class="sim-overlay-svg" id="sim-overlay" viewBox="0 0 600 262" preserveAspectRatio="none" aria-hidden="true">
+            <g id="sim-near-cue" opacity="0">
+              <circle cx="300" cy="144" r="10" fill="rgba(24,100,171,0.85)" stroke="#ffffff" stroke-width="2.2"/>
+              <circle cx="300" cy="144" r="3.2" fill="#ffffff"/>
+            </g>
+            <g id="sim-target" transform="translate(300, 131)">
+              <circle cx="0" cy="0" r="13" fill="rgba(51,154,240,0.14)" stroke="#74c0fc" stroke-width="1.8" stroke-dasharray="4 3"/>
+              <circle cx="0" cy="0" r="3.5" fill="#74c0fc"/>
+            </g>
+          </svg>
+        </div>
+
+        <div class="sim-hud-bottom">
+          <span id="sim-mm-readout">Live pupils: OD 3.0 mm · OS 3.0 mm</span>
+          <span>Drag anywhere on eyes to test gaze</span>
+        </div>
+      </div>
+
+      <!-- Patient speech bubble when asked about double vision -->
+      <div class="sim-speech" id="sim-speech" hidden>
+        <strong>Patient:</strong>
+        <span id="sim-speech-text"></span>
+      </div>
+
+      <!-- Bedside examination tools -->
+      <div class="sim-tools-grid" role="toolbar" aria-label="Bedside eye exam tools">
+        <button type="button" class="sim-tool-btn" id="tool-light-od">Light OD</button>
+        <button type="button" class="sim-tool-btn" id="tool-light-os">Light OS</button>
+        <button type="button" class="sim-tool-btn" id="tool-swing">Swing Light</button>
+        <button type="button" class="sim-tool-btn" id="tool-near">Near Target</button>
+        <button type="button" class="sim-tool-btn" id="tool-lift">Lift Lids</button>
+        <button type="button" class="sim-tool-btn" id="tool-ask">Ask Diplopia</button>
+      </div>
+
+      <!-- Quick gaze / H-test strip -->
+      <div class="sim-gaze-bar" role="group" aria-label="Quick gaze targets">
+        <span class="sim-gaze-bar-label">Gaze:</span>
+        <button type="button" class="sim-dir-btn" data-gx="1" data-gy="-1" title="Patient looks up-right">↖ Pt Right-Up</button>
+        <button type="button" class="sim-dir-btn" data-gx="0" data-gy="-1" title="Patient looks up">↑ Up</button>
+        <button type="button" class="sim-dir-btn" data-gx="-1" data-gy="-1" title="Patient looks up-left">↗ Pt Left-Up</button>
+        <button type="button" class="sim-dir-btn" data-gx="1" data-gy="0" title="Patient looks right">← Pt Right</button>
+        <button type="button" class="sim-dir-btn active" data-gx="0" data-gy="0" title="Primary center gaze">• Center</button>
+        <button type="button" class="sim-dir-btn" data-gx="-1" data-gy="0" title="Patient looks left">Pt Left →</button>
+        <button type="button" class="sim-dir-btn" data-gx="1" data-gy="1" title="Patient looks down-right">↙ Pt Right-Dn</button>
+        <button type="button" class="sim-dir-btn" data-gx="0" data-gy="1" title="Patient looks down">↓ Down</button>
+        <button type="button" class="sim-dir-btn" data-gx="-1" data-gy="1" title="Patient looks down-left">↘ Pt Left-Dn</button>
+        <button type="button" class="sim-dir-btn" id="tool-htest">▶ Auto H-Test</button>
+        <button type="button" class="sim-dir-btn" id="tool-angle">⟳ 3D: Front</button>
+        <button type="button" class="sim-dir-btn" id="tool-room">Dim / Bright</button>
+      </div>
+
+      <!-- Check / Reveal panel for Practice Cases -->
+      <div class="sim-feedback" id="sim-feedback" hidden>
+        <div class="sim-feedback-head">
+          <h3 id="sim-fb-title"></h3>
+          <span class="sim-score-pill" id="sim-fb-score"></span>
+        </div>
+        <p class="sim-pearl" id="sim-fb-pearl"></p>
+        <ul class="sim-check-list" id="sim-fb-list"></ul>
+        <div class="sim-feedback-actions">
+          <button type="button" class="btn-chip accent" id="btn-fill-from-case">Fill Exam Cards With Case Findings</button>
+          <button type="button" class="btn-chip" id="btn-next-mystery">Next Mystery Case</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CARD 1: PUPILS -->
+  <section class="card" aria-labelledby="pupils-heading">
+    <div class="card-head">
+      <div class="card-title-group">
+        <span class="step-badge" aria-hidden="true">1</span>
+        <h2 id="pupils-heading">Pupils</h2>
+      </div>
+      <button type="button" class="btn-normal" id="btn-normal-pupils">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+        Normal
+      </button>
+    </div>
+
+    <div class="card-body">
+      <div class="eyes-grid" id="pupils-eyes-container"></div>
+
+      <div class="shared-grid two-col">
+        <div class="field">
+          <div class="field-label">
+            <span>Relative Afferent Pupillary Defect (RAPD)</span>
+          </div>
+          <div class="opt-grid cols-3" id="rapd-group" role="group" aria-label="Relative afferent pupillary defect"></div>
+        </div>
+
+        <div class="field">
+          <div class="field-label">
+            <span>Accommodation</span>
+          </div>
+          <div class="opt-grid cols-3" id="accom-group" role="group" aria-label="Accommodation"></div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="field-label" for="pupil-notes">
+          <span>Pupil Notes</span>
+          <span class="field-hint">Optional</span>
+        </label>
+        <textarea id="pupil-notes" class="notes-box" rows="2" placeholder="Optional notes (e.g., surgical pupil, dilating drops used)..."></textarea>
+      </div>
+    </div>
+  </section>
+
+  <!-- CARD 2: EXTRAOCULAR MOVEMENTS -->
+  <section class="card" aria-labelledby="eom-heading">
+    <div class="card-head">
+      <div class="card-title-group">
+        <span class="step-badge" aria-hidden="true">2</span>
+        <h2 id="eom-heading">Extraocular Movements</h2>
+      </div>
+      <button type="button" class="btn-normal" id="btn-normal-eom">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+        Normal
+      </button>
+    </div>
+
+    <div class="card-body">
+      <div class="gaze-legend">
+        <span><strong>Directions of gaze:</strong> Tap once for Full, tap again for Limited, again to clear.</span>
+        <span class="legend-chip"><span class="chip-swatch full"></span>Full</span>
+        <span class="legend-chip"><span class="chip-swatch limited"></span>Limited</span>
+      </div>
+
+      <div class="eyes-grid" id="eom-eyes-container"></div>
+
+      <div class="shared-grid">
+        <div class="field">
+          <div class="field-label"><span>Nystagmus</span></div>
+          <div class="opt-grid cols-4" id="nystagmus-group" role="group" aria-label="Nystagmus"></div>
+        </div>
+      </div>
+
+      <div class="shared-grid two-col">
+        <div class="field">
+          <div class="field-label"><span>Ptosis</span></div>
+          <div class="opt-grid cols-3" id="ptosis-group" role="group" aria-label="Ptosis"></div>
+        </div>
+
+        <div class="field">
+          <div class="field-label"><span>Patient Reports Double Vision</span></div>
+          <div class="opt-grid" id="diplopia-group" role="group" aria-label="Double vision"></div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="field-label" for="eom-notes">
+          <span>EOM Notes</span>
+          <span class="field-hint">Optional</span>
+        </label>
+        <textarea id="eom-notes" class="notes-box" rows="2" placeholder="Optional notes (e.g., fatigable ptosis, gaze-evoked nystagmus on right gaze)..."></textarea>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXAM NOTE SUMMARY -->
+  <section class="card summary-card" aria-labelledby="note-heading">
+    <div class="card-head">
+      <div class="card-title-group">
+        <h2 id="note-heading">Exam Note</h2>
+      </div>
+    </div>
+
+    <div class="card-body">
+      <div id="note-output" class="note-output empty" aria-live="polite"></div>
+
+      <div class="action-row">
+        <button type="button" class="btn-primary" id="btn-copy">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <span id="copy-label">Copy Note</span>
+        </button>
+        <button type="button" class="btn-secondary" id="btn-reset">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+          Start Over
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <footer class="privacy-footer">
+    No patient information is asked for, saved, or sent anywhere. All selections clear on refresh or Start Over.
+  </footer>
+
+</main>
+
+<script>
+(function () {
+  "use strict";
+
+  var EYES = [
+    { key: "od", label: "Right Eye (OD)", short: "OD" },
+    { key: "os", label: "Left Eye (OS)", short: "OS" }
+  ];
+
+  var SIZES = [1, 2, 3, 4, 5, 6, 7, 8];
+
+  var SHAPES = [
+    { value: "round", label: "Round", abnormal: false },
+    { value: "oval", label: "Oval", abnormal: true },
+    { value: "irregular", label: "Irregular", abnormal: true },
+    { value: "keyhole", label: "Keyhole", abnormal: true }
+  ];
+
+  var LIGHT_REACTIONS = [
+    { value: "brisk", label: "Brisk", abnormal: false },
+    { value: "sluggish", label: "Sluggish", abnormal: true },
+    { value: "nonreactive", label: "Nonreactive", abnormal: true }
+  ];
+
+  var RAPD_OPTIONS = [
+    { value: "absent", label: "Absent", abnormal: false },
+    { value: "right", label: "Present Right", abnormal: true },
+    { value: "left", label: "Present Left", abnormal: true }
+  ];
+
+  var ACCOM_OPTIONS = [
+    { value: "intact", label: "Intact", abnormal: false },
+    { value: "impaired", label: "Impaired", abnormal: true },
+    { value: "not-tested", label: "Not Tested", abnormal: false }
+  ];
+
+  // 8 gaze directions arranged around center of 3x3 grid
+  var GAZE_LAYOUT = [
+    { id: "up-left",    arrow: "↖", label: "Up-Left",    note: "up-left" },
+    { id: "up",         arrow: "↑", label: "Up",         note: "upward" },
+    { id: "up-right",   arrow: "↗", label: "Up-Right",   note: "up-right" },
+    { id: "left",       arrow: "←", label: "Left",       note: "left",  sub: { od: "Adduction", os: "Abduction" } },
+    { id: "CENTER" },
+    { id: "right",      arrow: "→", label: "Right",      note: "right", sub: { od: "Abduction", os: "Adduction" } },
+    { id: "down-left",  arrow: "↙", label: "Down-Left",  note: "down-left" },
+    { id: "down",       arrow: "↓", label: "Down",       note: "downward" },
+    { id: "down-right", arrow: "↘", label: "Down-Right", note: "down-right" }
+  ];
+
+  var GAZE_IDS = GAZE_LAYOUT.filter(function (g) { return g.id !== "CENTER"; }).map(function (g) { return g.id; });
+
+  var NYSTAGMUS_OPTIONS = [
+    { value: "none", label: "None", abnormal: false },
+    { value: "horizontal", label: "Horizontal", abnormal: true },
+    { value: "vertical", label: "Vertical", abnormal: true },
+    { value: "rotatory", label: "Rotatory", abnormal: true }
+  ];
+
+  var PTOSIS_OPTIONS = [
+    { value: "none", label: "None", abnormal: false },
+    { value: "right", label: "Right", abnormal: true },
+    { value: "left", label: "Left", abnormal: true }
+  ];
+
+  var DIPLOPIA_OPTIONS = [
+    { value: "no", label: "No Double Vision", abnormal: false },
+    { value: "yes", label: "Double Vision Reported", abnormal: true }
+  ];
+
+  function createEmptyEyePupil() {
+    return {
+      size: null,
+      lightSize: null,
+      shape: null,
+      direct: null,
+      consensual: null
+    };
+  }
+
+  function createEmptyGaze() {
+    var obj = {};
+    GAZE_IDS.forEach(function (id) { obj[id] = null; });
+    return obj;
+  }
+
+  function createInitialState() {
+    return {
+      pupils: {
+        od: createEmptyEyePupil(),
+        os: createEmptyEyePupil(),
+        rapd: null,
+        accommodation: null,
+        notes: ""
+      },
+      eom: {
+        gaze: {
+          od: createEmptyGaze(),
+          os: createEmptyGaze()
+        },
+        nystagmus: null,
+        ptosis: null,
+        diplopia: null,
+        notes: ""
+      }
+    };
+  }
+
+  var state = createInitialState();
+
+  function el(tag, attrs, children) {
+    var node = document.createElement(tag);
+    if (attrs) {
+      Object.keys(attrs).forEach(function (k) {
+        if (k === "className") {
+          node.className = attrs[k];
+        } else if (k === "textContent") {
+          node.textContent = attrs[k];
+        } else if (k.slice(0, 2) === "on" && typeof attrs[k] === "function") {
+          node.addEventListener(k.slice(2).toLowerCase(), attrs[k]);
+        } else {
+          node.setAttribute(k, attrs[k]);
+        }
+      });
+    }
+    if (children) {
+      children.forEach(function (c) {
+        if (typeof c === "string") {
+          node.appendChild(document.createTextNode(c));
+        } else if (c) {
+          node.appendChild(c);
+        }
+      });
+    }
+    return node;
+  }
+
+  function toggleValue(current, next) {
+    return current === next ? null : next;
+  }
+
+  /* ---------------- RENDER PUPILS ---------------- */
+  function renderPupilsCard() {
+    var container = document.getElementById("pupils-eyes-container");
+    container.innerHTML = "";
+
+    EYES.forEach(function (eye) {
+      var data = state.pupils[eye.key];
+      var panel = el("div", { className: "eye-panel" });
+
+      // Eye header with live size summary & visual pupil dot
+      var previewText = "Not set";
+      if (data.size && data.lightSize) {
+        previewText = data.size + " → " + data.lightSize + " mm";
+      } else if (data.size) {
+        previewText = data.size + " mm";
+      } else if (data.lightSize) {
+        previewText = "→ " + data.lightSize + " mm";
+      }
+
+      var dotPx = data.size ? Math.round(4 + (data.size - 1) * 2.1) : 6;
+      var dot = el("span", { className: "pupil-dot" });
+      dot.style.width = dotPx + "px";
+      dot.style.height = (data.shape === "oval" ? Math.max(4, dotPx - 3) : dotPx) + "px";
+      if (data.shape === "irregular") {
+        dot.style.borderRadius = "42% 58% 48% 52% / 55% 40% 60% 45%";
+      } else if (data.shape === "keyhole") {
+        dot.style.borderRadius = "50% 50% 20% 20%";
+      }
+      if (!data.size) {
+        dot.style.opacity = "0.25";
+      }
+
+      var header = el("div", { className: "eye-header" }, [
+        el("span", { className: "eye-title", textContent: eye.label }),
+        el("span", { className: "eye-preview" }, [
+          el("span", { className: "pupil-dot-wrap", "aria-hidden": "true" }, [dot]),
+          el("span", { textContent: previewText })
+        ])
+      ]);
+      panel.appendChild(header);
+
+      // Baseline size (mm) 1-8
+      var sizeField = el("div", { className: "field" }, [
+        el("div", { className: "field-label" }, [
+          el("span", { textContent: "Size (mm)" }),
+          el("span", { className: "field-hint", textContent: "Dark / baseline" })
+        ])
+      ]);
+      var sizeGrid = el("div", { className: "mm-grid", role: "group", "aria-label": eye.label + " size in mm" });
+      SIZES.forEach(function (mm) {
+        var isSelected = data.size === mm;
+        var btn = el("button", {
+          type: "button",
+          className: "tap-btn mm-btn" + (isSelected ? " selected" : ""),
+          "aria-pressed": String(isSelected),
+          textContent: String(mm),
+          onClick: function () {
+            data.size = toggleValue(data.size, mm);
+            renderAll();
+          }
+        });
+        sizeGrid.appendChild(btn);
+      });
+      sizeField.appendChild(sizeGrid);
+      panel.appendChild(sizeField);
+
+      // Constricted size (mm) 1-8 (optional)
+      var lightSizeField = el("div", { className: "field" }, [
+        el("div", { className: "field-label" }, [
+          el("span", { textContent: "Light Size (mm)" }),
+          el("span", { className: "field-hint", textContent: "Optional" })
+        ])
+      ]);
+      var lightGrid = el("div", { className: "mm-grid", role: "group", "aria-label": eye.label + " constricted size in mm" });
+      SIZES.forEach(function (mm) {
+        var isSelected = data.lightSize === mm;
+        var btn = el("button", {
+          type: "button",
+          className: "tap-btn mm-btn" + (isSelected ? " selected" : ""),
+          "aria-pressed": String(isSelected),
+          textContent: String(mm),
+          onClick: function () {
+            data.lightSize = toggleValue(data.lightSize, mm);
+            renderAll();
+          }
+        });
+        lightGrid.appendChild(btn);
+      });
+      lightSizeField.appendChild(lightGrid);
+      panel.appendChild(lightSizeField);
+
+      // Shape
+      var shapeField = el("div", { className: "field" }, [
+        el("div", { className: "field-label" }, [el("span", { textContent: "Shape" })])
+      ]);
+      var shapeGrid = el("div", { className: "opt-grid", role: "group", "aria-label": eye.label + " shape" });
+      SHAPES.forEach(function (opt) {
+        var isSelected = data.shape === opt.value;
+        var cls = "tap-btn" + (isSelected ? (opt.abnormal ? " selected-alert" : " selected") : "");
+        shapeGrid.appendChild(el("button", {
+          type: "button",
+          className: cls,
+          "aria-pressed": String(isSelected),
+          textContent: opt.label,
+          onClick: function () {
+            data.shape = toggleValue(data.shape, opt.value);
+            renderAll();
+          }
+        }));
+      });
+      shapeField.appendChild(shapeGrid);
+      panel.appendChild(shapeField);
+
+      // Direct light reaction
+      var directField = el("div", { className: "field" }, [
+        el("div", { className: "field-label" }, [el("span", { textContent: "Direct Light Reaction" })])
+      ]);
+      var directGrid = el("div", { className: "opt-grid cols-3", role: "group", "aria-label": eye.label + " direct light reaction" });
+      LIGHT_REACTIONS.forEach(function (opt) {
+        var isSelected = data.direct === opt.value;
+        var cls = "tap-btn" + (isSelected ? (opt.abnormal ? " selected-alert" : " selected") : "");
+        directGrid.appendChild(el("button", {
+          type: "button",
+          className: cls,
+          "aria-pressed": String(isSelected),
+          textContent: opt.label,
+          onClick: function () {
+            data.direct = toggleValue(data.direct, opt.value);
+            renderAll();
+          }
+        }));
+      });
+      directField.appendChild(directGrid);
+      panel.appendChild(directField);
+
+      // Consensual light reaction
+      var consField = el("div", { className: "field" }, [
+        el("div", { className: "field-label" }, [el("span", { textContent: "Consensual Light Reaction" })])
+      ]);
+      var consGrid = el("div", { className: "opt-grid cols-3", role: "group", "aria-label": eye.label + " consensual light reaction" });
+      LIGHT_REACTIONS.forEach(function (opt) {
+        var isSelected = data.consensual === opt.value;
+        var cls = "tap-btn" + (isSelected ? (opt.abnormal ? " selected-alert" : " selected") : "");
+        consGrid.appendChild(el("button", {
+          type: "button",
+          className: cls,
+          "aria-pressed": String(isSelected),
+          textContent: opt.label,
+          onClick: function () {
+            data.consensual = toggleValue(data.consensual, opt.value);
+            renderAll();
+          }
+        }));
+      });
+      consField.appendChild(consGrid);
+      panel.appendChild(consField);
+
+      container.appendChild(panel);
+    });
+
+    // RAPD
+    var rapdGroup = document.getElementById("rapd-group");
+    rapdGroup.innerHTML = "";
+    RAPD_OPTIONS.forEach(function (opt) {
+      var isSelected = state.pupils.rapd === opt.value;
+      var cls = "tap-btn" + (isSelected ? (opt.abnormal ? " selected-alert" : " selected") : "");
+      rapdGroup.appendChild(el("button", {
+        type: "button",
+        className: cls,
+        "aria-pressed": String(isSelected),
+        textContent: opt.label,
+        onClick: function () {
+          state.pupils.rapd = toggleValue(state.pupils.rapd, opt.value);
+          renderAll();
+        }
+      }));
+    });
+
+    // Accommodation
+    var accomGroup = document.getElementById("accom-group");
+    accomGroup.innerHTML = "";
+    ACCOM_OPTIONS.forEach(function (opt) {
+      var isSelected = state.pupils.accommodation === opt.value;
+      var cls = "tap-btn" + (isSelected ? (opt.abnormal ? " selected-alert" : " selected") : "");
+      accomGroup.appendChild(el("button", {
+        type: "button",
+        className: cls,
+        "aria-pressed": String(isSelected),
+        textContent: opt.label,
+        onClick: function () {
+          state.pupils.accommodation = toggleValue(state.pupils.accommodation, opt.value);
+          renderAll();
+        }
+      }));
+    });
+  }
+
+  /* ---------------- RENDER EOM ---------------- */
+  function renderEomCard() {
+    var container = document.getElementById("eom-eyes-container");
+    container.innerHTML = "";
+
+    EYES.forEach(function (eye) {
+      var gazeData = state.eom.gaze[eye.key];
+      var panel = el("div", { className: "eye-panel" });
+
+      var fullCount = 0;
+      var limCount = 0;
+      GAZE_IDS.forEach(function (id) {
+        if (gazeData[id] === "full") fullCount++;
+        if (gazeData[id] === "limited") limCount++;
+      });
+
+      var summaryText = "Not set";
+      if (limCount > 0) {
+        summaryText = limCount + " limited";
+      } else if (fullCount === GAZE_IDS.length) {
+        summaryText = "All full";
+      } else if (fullCount > 0) {
+        summaryText = fullCount + "/" + GAZE_IDS.length + " full";
+      }
+
+      var header = el("div", { className: "eye-header" }, [
+        el("span", { className: "eye-title", textContent: eye.label }),
+        el("span", {
+          className: "eye-preview",
+          textContent: summaryText,
+          style: limCount > 0 ? "background:#fff1ee;color:#9e2a1b;" : ""
+        })
+      ]);
+      panel.appendChild(header);
+
+      var pad = el("div", { className: "gaze-pad", role: "group", "aria-label": eye.label + " directions of gaze" });
+      GAZE_LAYOUT.forEach(function (item) {
+        if (item.id === "CENTER") {
+          var centerBtn = el("button", {
+            type: "button",
+            className: "gaze-center",
+            title: "Mark all " + eye.short + " directions Full",
+            onClick: function () {
+              GAZE_IDS.forEach(function (id) {
+                gazeData[id] = "full";
+              });
+              renderAll();
+            }
+          }, [
+            el("span", { textContent: eye.short }),
+            el("small", { textContent: "All Full" })
+          ]);
+          pad.appendChild(centerBtn);
+          return;
+        }
+
+        var status = gazeData[item.id]; // null | "full" | "limited"
+        var cls = "gaze-btn" + (status === "full" ? " is-full" : status === "limited" ? " is-limited" : "");
+        var stateLabel = status === "full" ? "Full" : status === "limited" ? "Limited" : "—";
+
+        var children = [
+          el("span", { className: "gaze-dir", textContent: item.arrow + " " + item.label })
+        ];
+        if (item.sub && item.sub[eye.key]) {
+          children.push(el("span", { className: "gaze-sub", textContent: item.sub[eye.key] }));
+        }
+        children.push(el("span", { className: "gaze-state", textContent: stateLabel }));
+
+        var btn = el("button", {
+          type: "button",
+          className: cls,
+          "aria-label": eye.label + " " + item.label + ": " + (status || "not tested"),
+          onClick: function () {
+            if (gazeData[item.id] === null) {
+              gazeData[item.id] = "full";
+            } else if (gazeData[item.id] === "full") {
+              gazeData[item.id] = "limited";
+            } else {
+              gazeData[item.id] = null;
+            }
+            renderAll();
+          }
+        }, children);
+        pad.appendChild(btn);
+      });
+
+      panel.appendChild(pad);
+      container.appendChild(panel);
+    });
+
+    // Nystagmus
+    var nysGroup = document.getElementById("nystagmus-group");
+    nysGroup.innerHTML = "";
+    NYSTAGMUS_OPTIONS.forEach(function (opt) {
+      var isSelected = state.eom.nystagmus === opt.value;
+      var cls = "tap-btn" + (isSelected ? (opt.abnormal ? " selected-alert" : " selected") : "");
+      nysGroup.appendChild(el("button", {
+        type: "button",
+        className: cls,
+        "aria-pressed": String(isSelected),
+        textContent: opt.label,
+        onClick: function () {
+          state.eom.nystagmus = toggleValue(state.eom.nystagmus, opt.value);
+          renderAll();
+        }
+      }));
+    });
+
+    // Ptosis
+    var ptoGroup = document.getElementById("ptosis-group");
+    ptoGroup.innerHTML = "";
+    PTOSIS_OPTIONS.forEach(function (opt) {
+      var isSelected = state.eom.ptosis === opt.value;
+      var cls = "tap-btn" + (isSelected ? (opt.abnormal ? " selected-alert" : " selected") : "");
+      ptoGroup.appendChild(el("button", {
+        type: "button",
+        className: cls,
+        "aria-pressed": String(isSelected),
+        textContent: opt.label,
+        onClick: function () {
+          state.eom.ptosis = toggleValue(state.eom.ptosis, opt.value);
+          renderAll();
+        }
+      }));
+    });
+
+    // Diplopia
+    var dipGroup = document.getElementById("diplopia-group");
+    dipGroup.innerHTML = "";
+    DIPLOPIA_OPTIONS.forEach(function (opt) {
+      var isSelected = state.eom.diplopia === opt.value;
+      var cls = "tap-btn" + (isSelected ? (opt.abnormal ? " selected-alert" : " selected") : "");
+      dipGroup.appendChild(el("button", {
+        type: "button",
+        className: cls,
+        "aria-pressed": String(isSelected),
+        textContent: opt.label,
+        onClick: function () {
+          state.eom.diplopia = toggleValue(state.eom.diplopia, opt.value);
+          renderAll();
+        }
+      }));
+    });
+  }
+
+  /* ---------------- BUILD EXAM NOTE ---------------- */
+  function formatSize(eye) {
+    if (eye.size && eye.lightSize) {
+      return eye.size + " mm → " + eye.lightSize + " mm";
+    }
+    if (eye.size) {
+      return eye.size + " mm";
+    }
+    if (eye.lightSize) {
+      return "→ " + eye.lightSize + " mm";
+    }
+    return "";
+  }
+
+  function describeSinglePupil(eye) {
+    var parts = [];
+    var sz = formatSize(eye);
+    if (sz) parts.push(sz);
+    if (eye.shape) parts.push(eye.shape);
+
+    if (eye.direct && eye.consensual) {
+      if (eye.direct === eye.consensual) {
+        parts.push(eye.direct + " direct/consensual");
+      } else {
+        parts.push(eye.direct + " direct, " + eye.consensual + " consensual");
+      }
+    } else if (eye.direct) {
+      parts.push(eye.direct + " direct");
+    } else if (eye.consensual) {
+      parts.push(eye.consensual + " consensual");
+    }
+    return parts.join(", ");
+  }
+
+  function buildPupilsSentence() {
+    var p = state.pupils;
+    var od = p.od;
+    var os = p.os;
+
+    var odDesc = describeSinglePupil(od);
+    var osDesc = describeSinglePupil(os);
+
+    var bothRound = od.shape === "round" && os.shape === "round";
+    var bothBrisk =
+      od.direct === "brisk" && os.direct === "brisk" &&
+      (od.consensual === "brisk" || od.consensual === null) &&
+      (os.consensual === "brisk" || os.consensual === null);
+    var equalSize = od.size === os.size && od.lightSize === os.lightSize;
+    var isPerrl = bothRound && bothBrisk && equalSize && (odDesc !== "" || osDesc !== "");
+
+    var primary = "";
+    var extras = [];
+
+    if (isPerrl) {
+      var acro = p.accommodation === "intact" ? "PERRLA" : "PERRL";
+      var szStr = formatSize(od);
+      primary = szStr ? acro + " " + szStr : acro;
+      if (p.accommodation === "impaired") {
+        extras.push("accommodation impaired");
+      }
+    } else {
+      if (odDesc && osDesc && odDesc === osDesc) {
+        primary = "Pupils equal (" + odDesc + ")";
+      } else if (odDesc || osDesc) {
+        var eyeBits = [];
+        if (odDesc) eyeBits.push("OD " + odDesc);
+        if (osDesc) eyeBits.push("OS " + osDesc);
+        primary = "Pupils: " + eyeBits.join("; ");
+      }
+      if (p.accommodation === "intact") {
+        extras.push("accommodation intact");
+      } else if (p.accommodation === "impaired") {
+        extras.push("accommodation impaired");
+      }
+    }
+
+    if (p.rapd === "absent") {
+      extras.push("no RAPD");
+    } else if (p.rapd === "right") {
+      extras.push("right RAPD");
+    } else if (p.rapd === "left") {
+      extras.push("left RAPD");
+    }
+
+    var noteText = p.notes.trim();
+    if (noteText) {
+      extras.push("note: " + noteText);
+    }
+
+    var sentence = "";
+    if (primary && extras.length > 0) {
+      var sep = primary.indexOf(";") !== -1 ? "; " : ", ";
+      sentence = primary + sep + extras.join(", ");
+    } else if (primary) {
+      sentence = primary;
+    } else if (extras.length > 0) {
+      sentence = extras.join(", ");
+    } else {
+      return "";
+    }
+
+    sentence = sentence.charAt(0).toUpperCase() + sentence.slice(1);
+    return sentence.endsWith(".") ? sentence : sentence + ".";
+  }
+
+  function gazeLabelForNote(id, eyeKey) {
+    var item = GAZE_LAYOUT.find(function (g) { return g.id === id; });
+    if (!item) return id;
+    if (item.sub && item.sub[eyeKey]) {
+      return item.note + " (" + item.sub[eyeKey].toLowerCase() + ")";
+    }
+    return item.note;
+  }
+
+  function buildEomSentence() {
+    var e = state.eom;
+    var primary = "";
+    var extras = [];
+
+    var odGaze = e.gaze.od;
+    var osGaze = e.gaze.os;
+
+    var odFull = 0, odLim = [], osFull = 0, osLim = [];
+    GAZE_IDS.forEach(function (id) {
+      if (odGaze[id] === "full") odFull++;
+      else if (odGaze[id] === "limited") odLim.push(gazeLabelForNote(id, "od"));
+
+      if (osGaze[id] === "full") osFull++;
+      else if (osGaze[id] === "limited") osLim.push(gazeLabelForNote(id, "os"));
+    });
+
+    var anyGazeTested = odFull + odLim.length + osFull + osLim.length > 0;
+    if (anyGazeTested) {
+      if (odFull === GAZE_IDS.length && osFull === GAZE_IDS.length) {
+        primary = "EOMI";
+      } else {
+        var eyeParts = [];
+        if (odLim.length > 0) {
+          eyeParts.push("OD limited " + odLim.join(", "));
+        } else if (odFull === GAZE_IDS.length) {
+          eyeParts.push("OD full");
+        } else if (odFull > 0) {
+          eyeParts.push("OD full in tested gazes");
+        }
+
+        if (osLim.length > 0) {
+          eyeParts.push("OS limited " + osLim.join(", "));
+        } else if (osFull === GAZE_IDS.length) {
+          eyeParts.push("OS full");
+        } else if (osFull > 0) {
+          eyeParts.push("OS full in tested gazes");
+        }
+
+        if (eyeParts.length > 0) {
+          primary = "EOM: " + eyeParts.join("; ");
+        }
+      }
+    }
+
+    if (e.nystagmus === "none") {
+      extras.push("no nystagmus");
+    } else if (e.nystagmus) {
+      extras.push(e.nystagmus + " nystagmus");
+    }
+
+    if (e.ptosis === "none") {
+      extras.push("no ptosis");
+    } else if (e.ptosis === "right") {
+      extras.push("right ptosis");
+    } else if (e.ptosis === "left") {
+      extras.push("left ptosis");
+    }
+
+    if (e.diplopia === "no") {
+      extras.push("no diplopia");
+    } else if (e.diplopia === "yes") {
+      extras.push("reports diplopia");
+    }
+
+    var noteText = e.notes.trim();
+    if (noteText) {
+      extras.push("note: " + noteText);
+    }
+
+    var sentence = "";
+    if (primary && extras.length > 0) {
+      var sep = primary.indexOf(";") !== -1 ? "; " : ", ";
+      sentence = primary + sep + extras.join(", ");
+    } else if (primary) {
+      sentence = primary;
+    } else if (extras.length > 0) {
+      sentence = extras.join(", ");
+    } else {
+      return "";
+    }
+
+    sentence = sentence.charAt(0).toUpperCase() + sentence.slice(1);
+    return sentence.endsWith(".") ? sentence : sentence + ".";
+  }
+
+  function buildFullNote() {
+    var sentences = [];
+    var p = buildPupilsSentence();
+    var e = buildEomSentence();
+    if (p) sentences.push(p);
+    if (e) sentences.push(e);
+    return sentences.join(" ");
+  }
+
+  function renderSummary() {
+    var output = document.getElementById("note-output");
+    var copyBtn = document.getElementById("btn-copy");
+    var text = buildFullNote();
+    if (!text) {
+      output.textContent = "Tap findings above or press Normal on either card to build the exam note.";
+      output.className = "note-output empty";
+      copyBtn.disabled = true;
+    } else {
+      output.textContent = text;
+      output.className = "note-output";
+      copyBtn.disabled = false;
+    }
+  }
+
+  function renderAll() {
+    renderPupilsCard();
+    renderEomCard();
+    renderSummary();
+  }
+
+  /* ---------------- ACTIONS ---------------- */
+  document.getElementById("btn-normal-pupils").addEventListener("click", function () {
+    EYES.forEach(function (eye) {
+      state.pupils[eye.key] = {
+        size: 3,
+        lightSize: 2,
+        shape: "round",
+        direct: "brisk",
+        consensual: "brisk"
+      };
+    });
+    state.pupils.rapd = "absent";
+    state.pupils.accommodation = "intact";
+    renderAll();
+  });
+
+  document.getElementById("btn-normal-eom").addEventListener("click", function () {
+    EYES.forEach(function (eye) {
+      GAZE_IDS.forEach(function (id) {
+        state.eom.gaze[eye.key][id] = "full";
+      });
+    });
+    state.eom.nystagmus = "none";
+    state.eom.ptosis = "none";
+    state.eom.diplopia = "no";
+    renderAll();
+  });
+
+  document.getElementById("pupil-notes").addEventListener("input", function (ev) {
+    state.pupils.notes = ev.target.value;
+    renderSummary();
+  });
+
+  document.getElementById("eom-notes").addEventListener("input", function (ev) {
+    state.eom.notes = ev.target.value;
+    renderSummary();
+  });
+
+  var copyTimer = null;
+  function showCopiedFeedback() {
+    var btn = document.getElementById("btn-copy");
+    var label = document.getElementById("copy-label");
+    btn.classList.add("copied");
+    label.textContent = "Copied!";
+    if (copyTimer) clearTimeout(copyTimer);
+    copyTimer = setTimeout(function () {
+      btn.classList.remove("copied");
+      label.textContent = "Copy Note";
+    }, 1800);
+  }
+
+  function fallbackCopy(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.top = "-9999px";
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand("copy");
+      showCopiedFeedback();
+    } catch (err) {
+      // ignore
+    }
+    document.body.removeChild(ta);
+  }
+
+  document.getElementById("btn-copy").addEventListener("click", function () {
+    var text = buildFullNote();
+    if (!text) return;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(showCopiedFeedback, function () {
+        fallbackCopy(text);
+      });
+    } else {
+      fallbackCopy(text);
+    }
+  });
+
+  document.getElementById("btn-reset").addEventListener("click", function () {
+    state = createInitialState();
+    document.getElementById("pupil-notes").value = "";
+    document.getElementById("eom-notes").value = "";
+    renderAll();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+
+  /* ---------------- 2D EYE MODEL & PRACTICE CASES ---------------- */
+  var PRACTICE_CASES = [
+    {
+      id: "normal",
+      name: "Case 1: Normal Neuro Eye Exam",
+      diagnosis: "Normal Neuro Eye Exam",
+      pearl: "Pupils are equal (3 mm → 2 mm), round, and briskly reactive both directly and consensually with no RAPD and intact accommodation. Extraocular movements are full without nystagmus, ptosis, or diplopia.",
+      sim: {
+        od: { base: 3, light: 2, accom: 2, shape: "round", afferent: 1, efferent: 1, ptosis: 0, restX: 0, restY: 0, limits: { right: 1, left: 1, up: 1, down: 1 } },
+        os: { base: 3, light: 2, accom: 2, shape: "round", afferent: 1, efferent: 1, ptosis: 0, restX: 0, restY: 0, limits: { right: 1, left: 1, up: 1, down: 1 } },
+        convergenceIntact: true,
+        nystagmus: { type: "none", eye: "both", trigger: "always" },
+        diplopiaMsg: function () { return "Everything looks single and clear in every direction."; }
+      },
+      expected: {
+        pupils: {
+          od: { size: 3, lightSize: 2, shape: "round", direct: "brisk", consensual: "brisk" },
+          os: { size: 3, lightSize: 2, shape: "round", direct: "brisk", consensual: "brisk" },
+          rapd: "absent",
+          accommodation: "intact"
+        },
+        eom: { odLimited: [], osLimited: [], nystagmus: "none", ptosis: "none", diplopia: "no" }
+      }
+    },
+    {
+      id: "right-rapd",
+      name: "Case 2: Right Optic Neuritis (Right RAPD)",
+      diagnosis: "Right Optic Nerve Lesion (Right RAPD)",
+      pearl: "An afferent (CN II) lesion causes NO anisocoria at baseline because efferent pathways to both eyes are intact. During the swinging flashlight test, moving light from the healthy left eye to the right eye causes paradoxical dilation of both pupils (right Marcus Gunn pupil).",
+      sim: {
+        od: { base: 4, light: 2, accom: 2, shape: "round", afferent: 0.28, efferent: 1, ptosis: 0, restX: 0, restY: 0, limits: { right: 1, left: 1, up: 1, down: 1 } },
+        os: { base: 4, light: 2, accom: 2, shape: "round", afferent: 1, efferent: 1, ptosis: 0, restX: 0, restY: 0, limits: { right: 1, left: 1, up: 1, down: 1 } },
+        convergenceIntact: true,
+        nystagmus: { type: "none", eye: "both", trigger: "always" },
+        diplopiaMsg: function () { return "No double vision, though colors look dimmer out of my right eye."; }
+      },
+      expected: {
+        pupils: {
+          od: { size: 4, lightSize: 3, shape: "round", direct: "sluggish", consensual: "brisk" },
+          os: { size: 4, lightSize: 2, shape: "round", direct: "brisk", consensual: "sluggish" },
+          rapd: "right",
+          accommodation: "intact"
+        },
+        eom: { odLimited: [], osLimited: [], nystagmus: "none", ptosis: "none", diplopia: "no" }
+      }
+    },
+    {
+      id: "right-cn3",
+      name: "Case 3: Right CN III Palsy (Pupil-Involving)",
+      diagnosis: "Right Oculomotor (CN III) Palsy — Pupil-Involving",
+      pearl: "Severe right ptosis, a 'down and out' resting globe (unopposed lateral rectus and superior oblique), impaired adduction/elevation/depression, and a dilated nonreactive pupil point to compressive CN III palsy (suspect PCom aneurysm or uncal herniation urgently). Use 'Lift Lids' to inspect behind the ptosis.",
+      sim: {
+        od: { base: 6, light: 6, accom: 6, shape: "round", afferent: 1, efferent: 0, ptosis: 0.84, restX: -11, restY: 7, limits: { right: 1, left: 0.06, up: 0.08, down: 0.14 } },
+        os: { base: 3, light: 2, accom: 2, shape: "round", afferent: 1, efferent: 1, ptosis: 0, restX: 0, restY: 0, limits: { right: 1, left: 1, up: 1, down: 1 } },
+        convergenceIntact: false,
+        nystagmus: { type: "none", eye: "both", trigger: "always" },
+        diplopiaMsg: function (gx, gy, lifted) {
+          if (!lifted) return "My right eyelid is drooped shut; when I lift it up, I see double.";
+          return "Yes — I see two tilted, separated images whenever both eyes are open!";
+        }
+      },
+      expected: {
+        pupils: {
+          od: { size: 6, lightSize: 6, shape: "round", direct: "nonreactive", consensual: "nonreactive" },
+          os: { size: 3, lightSize: 2, shape: "round", direct: "brisk", consensual: "brisk" },
+          rapd: "absent",
+          accommodation: "impaired"
+        },
+        eom: {
+          odLimited: ["up-left", "up", "up-right", "left", "down-left", "down", "down-right"],
+          osLimited: [],
+          nystagmus: "none",
+          ptosis: "right",
+          diplopia: "yes"
+        }
+      }
+    },
+    {
+      id: "right-cn6",
+      name: "Case 4: Right CN VI Palsy (Abducens)",
+      diagnosis: "Right Abducens (CN VI) Palsy",
+      pearl: "CN VI innervates the lateral rectus. The right eye cannot abduct past midline on rightward gaze, producing binocular horizontal diplopia that worsens on rightward gaze and at distance. Pupils and eyelids remain completely normal.",
+      sim: {
+        od: { base: 3, light: 2, accom: 2, shape: "round", afferent: 1, efferent: 1, ptosis: 0, restX: 5, restY: 0, limits: { right: 0.05, left: 1, up: 1, down: 1 } },
+        os: { base: 3, light: 2, accom: 2, shape: "round", afferent: 1, efferent: 1, ptosis: 0, restX: 0, restY: 0, limits: { right: 1, left: 1, up: 1, down: 1 } },
+        convergenceIntact: true,
+        nystagmus: { type: "none", eye: "both", trigger: "always" },
+        diplopiaMsg: function (gx) {
+          if (gx > 0.35) return "Yes! Strong side-by-side double vision when I look to my right.";
+          if (gx < -0.35) return "Images come together and look single when I look to my left.";
+          return "Mild side-by-side double vision straight ahead, much worse looking right.";
+        }
+      },
+      expected: {
+        pupils: {
+          od: { size: 3, lightSize: 2, shape: "round", direct: "brisk", consensual: "brisk" },
+          os: { size: 3, lightSize: 2, shape: "round", direct: "brisk", consensual: "brisk" },
+          rapd: "absent",
+          accommodation: "intact"
+        },
+        eom: { odLimited: ["right"], osLimited: [], nystagmus: "none", ptosis: "none", diplopia: "yes" }
+      }
+    },
+    {
+      id: "left-horner",
+      name: "Case 5: Left Horner Syndrome",
+      diagnosis: "Left Horner Syndrome (Oculosympathetic Palsy)",
+      pearl: "Classic triad is mild upper-lid ptosis (Müller muscle weakness), miosis with anisocoria greater in dim light, and facial anhidrosis. Both pupils still react briskly to light and EOM are full. In acute painful Horner syndrome, evaluate for ipsilateral carotid artery dissection.",
+      sim: {
+        od: { base: 4, light: 2, accom: 2, shape: "round", afferent: 1, efferent: 1, ptosis: 0, restX: 0, restY: 0, limits: { right: 1, left: 1, up: 1, down: 1 } },
+        os: { base: 2, light: 1, accom: 1, shape: "round", afferent: 1, efferent: 1, ptosis: 0.42, restX: 0, restY: 0, limits: { right: 1, left: 1, up: 1, down: 1 } },
+        convergenceIntact: true,
+        nystagmus: { type: "none", eye: "both", trigger: "always" },
+        diplopiaMsg: function () { return "No double vision at all — my left eyelid just feels a bit heavy."; }
+      },
+      expected: {
+        pupils: {
+          od: { size: 4, lightSize: 2, shape: "round", direct: "brisk", consensual: "brisk" },
+          os: { size: 2, lightSize: 1, shape: "round", direct: "brisk", consensual: "brisk" },
+          rapd: "absent",
+          accommodation: "intact"
+        },
+        eom: { odLimited: [], osLimited: [], nystagmus: "none", ptosis: "left", diplopia: "no" }
+      }
+    },
+    {
+      id: "right-ino",
+      name: "Case 6: Right INO (MLF Lesion)",
+      diagnosis: "Right Internuclear Ophthalmoplegia (Right MLF Lesion)",
+      pearl: "Named for the side of impaired adduction: on leftward gaze, the right eye fails to adduct while the abducting left eye develops dissociated horizontal nystagmus. Convergence (try Near Target!) is typically spared, distinguishing INO from a CN III palsy.",
+      sim: {
+        od: { base: 3, light: 2, accom: 2, shape: "round", afferent: 1, efferent: 1, ptosis: 0, restX: 0, restY: 0, limits: { right: 1, left: 0.1, up: 1, down: 1 } },
+        os: { base: 3, light: 2, accom: 2, shape: "round", afferent: 1, efferent: 1, ptosis: 0, restX: 0, restY: 0, limits: { right: 1, left: 1, up: 1, down: 1 } },
+        convergenceIntact: true,
+        nystagmus: { type: "horizontal", eye: "os", trigger: "left" },
+        diplopiaMsg: function (gx) {
+          if (gx < -0.35) return "Yes — I get horizontal double vision whenever I look to my left!";
+          return "Single vision straight ahead and to my right; double only when I look left.";
+        }
+      },
+      expected: {
+        pupils: {
+          od: { size: 3, lightSize: 2, shape: "round", direct: "brisk", consensual: "brisk" },
+          os: { size: 3, lightSize: 2, shape: "round", direct: "brisk", consensual: "brisk" },
+          rapd: "absent",
+          accommodation: "intact"
+        },
+        eom: { odLimited: ["left"], osLimited: [], nystagmus: "horizontal", ptosis: "none", diplopia: "yes" }
+      }
+    },
+    {
+      id: "parinaud",
+      name: "Case 7: Dorsal Midbrain (Parinaud) Syndrome",
+      diagnosis: "Dorsal Midbrain (Parinaud) Syndrome",
+      pearl: "Classic features include bilateral supranuclear upward gaze palsy and light-near dissociation: pupils are mid-dilated and poorly reactive to penlight, yet constrict briskly when focusing on a Near Target. Often caused by pineal region masses or aqueductal stenosis.",
+      sim: {
+        od: { base: 5, light: 5, accom: 3, shape: "round", afferent: 1, efferent: 0.08, ptosis: 0, restX: 0, restY: 2, limits: { right: 1, left: 1, up: 0.1, down: 1 } },
+        os: { base: 5, light: 5, accom: 3, shape: "round", afferent: 1, efferent: 0.08, ptosis: 0, restX: 0, restY: 2, limits: { right: 1, left: 1, up: 0.1, down: 1 } },
+        convergenceIntact: true,
+        nystagmus: { type: "none", eye: "both", trigger: "always" },
+        diplopiaMsg: function (gx, gy) {
+          if (gy < -0.35) return "I can't look up at your finger, though images stay mostly single.";
+          return "No double vision, just trouble looking upward.";
+        }
+      },
+      expected: {
+        pupils: {
+          od: { size: 5, lightSize: 5, shape: "round", direct: "nonreactive", consensual: "nonreactive" },
+          os: { size: 5, lightSize: 5, shape: "round", direct: "nonreactive", consensual: "nonreactive" },
+          rapd: "absent",
+          accommodation: "intact"
+        },
+        eom: {
+          odLimited: ["up-left", "up", "up-right"],
+          osLimited: ["up-left", "up", "up-right"],
+          nystagmus: "none",
+          ptosis: "none",
+          diplopia: "no"
+        }
+      }
+    },
+    {
+      id: "downbeat",
+      name: "Case 8: Downbeat Nystagmus (Cerebellar / Craniocervical)",
+      diagnosis: "Central Downbeat (Vertical) Nystagmus",
+      pearl: "Vertical downbeat nystagmus in primary position (often accentuated on downward and lateral gaze) is a classic central posterior-fossa sign localizing to the cerebellar flocculus/paraflocculus or craniocervical junction (e.g., Chiari malformation, spinocerebellar degeneration, lithium/magnesium toxicity).",
+      sim: {
+        od: { base: 3, light: 2, accom: 2, shape: "round", afferent: 1, efferent: 1, ptosis: 0, restX: 0, restY: 0, limits: { right: 1, left: 1, up: 1, down: 1 } },
+        os: { base: 3, light: 2, accom: 2, shape: "round", afferent: 1, efferent: 1, ptosis: 0, restX: 0, restY: 0, limits: { right: 1, left: 1, up: 1, down: 1 } },
+        convergenceIntact: true,
+        nystagmus: { type: "vertical", eye: "both", trigger: "always" },
+        diplopiaMsg: function () { return "No double vision, but the room feels like it is bouncing up and down (oscillopsia)."; }
+      },
+      expected: {
+        pupils: {
+          od: { size: 3, lightSize: 2, shape: "round", direct: "brisk", consensual: "brisk" },
+          os: { size: 3, lightSize: 2, shape: "round", direct: "brisk", consensual: "brisk" },
+          rapd: "absent",
+          accommodation: "intact"
+        },
+        eom: { odLimited: [], osLimited: [], nystagmus: "vertical", ptosis: "none", diplopia: "no" }
+      }
+    }
+  ];
+
+  var ANGLE_MODES = [
+    { label: "⟳ 3D: Front", yaw: 0.0 },
+    { label: "⟳ 3D: Left 3/4", yaw: -0.34 },
+    { label: "⟳ 3D: Right 3/4", yaw: 0.34 }
+  ];
+
+  var simState = {
+    mode: "sandbox",       // "sandbox" or case id
+    mystery: false,
+    revealed: false,
+    lightEye: "none",      // "none" | "od" | "os"
+    swinging: false,
+    nearTarget: false,
+    liftLids: false,
+    dimRoom: true,
+    htestActive: false,
+    htestStart: 0,
+    angleIdx: 0,
+    curCamYaw: 0,
+    curLightOd: 0,
+    curLightOs: 0,
+    targetGx: 0,           // +1 = Patient's Right (screen left), -1 = Patient's Left (screen right)
+    targetGy: 0,           // -1 = Up, +1 = Down
+    curGx: 0,
+    curGy: 0,
+    curPupilOd: 3,
+    curPupilOs: 3,
+    curLidOd: 0,
+    curLidOs: 0,
+    dragging: false,
+    swingTimer: null,
+    lastBlink: performance.now(),
+    speechVisible: false
+  };
+
+  function getActiveCase() {
+    if (simState.mode === "sandbox") return null;
+    return PRACTICE_CASES.find(function (c) { return c.id === simState.mode; }) || null;
+  }
+
+  function buildSandboxSimModel() {
+    function eyeFromState(key) {
+      var p = state.pupils[key];
+      var g = state.eom.gaze[key];
+      var base = p.size || 3;
+      var light = p.lightSize || Math.max(1, base - 1);
+      var efferent = 1;
+      if (p.direct === "nonreactive" && p.consensual === "nonreactive") efferent = 0;
+      else if (p.direct === "nonreactive" || p.consensual === "nonreactive") efferent = 0.2;
+      else if (p.direct === "sluggish" || p.consensual === "sluggish") efferent = 0.45;
+
+      var afferent = 1;
+      if (state.pupils.rapd === (key === "od" ? "right" : "left")) afferent = 0.25;
+
+      var accom = state.pupils.accommodation === "impaired" ? base : Math.max(1, base - 1);
+      var ptosis = state.eom.ptosis === (key === "od" ? "right" : "left") ? 0.55 : 0;
+
+      var limR = g["right"] === "limited" ? 0.1 : 1;
+      var limL = g["left"] === "limited" ? 0.1 : 1;
+      var limU = (g["up"] === "limited" || (g["up-left"] === "limited" && g["up-right"] === "limited")) ? 0.1 : 1;
+      var limD = (g["down"] === "limited" || (g["down-left"] === "limited" && g["down-right"] === "limited")) ? 0.1 : 1;
+
+      return {
+        base: base,
+        light: light,
+        accom: accom,
+        shape: p.shape || "round",
+        afferent: afferent,
+        efferent: efferent,
+        ptosis: ptosis,
+        restX: 0,
+        restY: 0,
+        limits: { right: limR, left: limL, up: limU, down: limD }
+      };
+    }
+
+    return {
+      od: eyeFromState("od"),
+      os: eyeFromState("os"),
+      convergenceIntact: state.pupils.accommodation !== "impaired",
+      nystagmus: { type: state.eom.nystagmus || "none", eye: "both", trigger: "always" },
+      diplopiaMsg: function () {
+        if (state.eom.diplopia === "yes") return "Yes, I am seeing double.";
+        if (state.eom.diplopia === "no") return "No double vision.";
+        return "Sandbox mode — set double vision in Card 2 or choose a Practice Case above.";
+      }
+    };
+  }
+
+  function getActiveSimModel() {
+    var c = getActiveCase();
+    return c ? c.sim : buildSandboxSimModel();
+  }
+
+  function shapeToCode(shape) {
+    if (shape === "oval") return 1.0;
+    if (shape === "irregular") return 2.0;
+    if (shape === "keyhole") return 3.0;
+    return 0.0;
+  }
+
+  function lerp(a, b, t) {
+    return a + (b - a) * t;
+  }
+
+  function populateCaseSelect() {
+    var sel = document.getElementById("sim-case-select");
+    sel.innerHTML = "";
+    sel.appendChild(el("option", { value: "sandbox", textContent: "Live Sandbox (Mirrors My Exam)" }));
+    if (simState.mystery && !simState.revealed) {
+      sel.appendChild(el("option", { value: "__mystery__", textContent: "Mystery Case (Hidden — Examine to Identify)" }));
+    }
+    PRACTICE_CASES.forEach(function (c) {
+      sel.appendChild(el("option", { value: c.id, textContent: c.name }));
+    });
+    sel.value = (simState.mystery && !simState.revealed) ? "__mystery__" : simState.mode;
+  }
+
+  function updateSimControlsUI() {
+    var isCase = simState.mode !== "sandbox";
+    document.getElementById("btn-check-case").hidden = !isCase;
+    document.getElementById("btn-check-case").textContent = simState.revealed ? "Hide Answer" : "Check / Reveal";
+
+    document.getElementById("tool-light-od").className = "sim-tool-btn" + (simState.lightEye === "od" && !simState.swinging ? " active-light" : "");
+    document.getElementById("tool-light-os").className = "sim-tool-btn" + (simState.lightEye === "os" && !simState.swinging ? " active-light" : "");
+    document.getElementById("tool-swing").className = "sim-tool-btn" + (simState.swinging ? " active-light" : "");
+    document.getElementById("tool-near").className = "sim-tool-btn" + (simState.nearTarget ? " active" : "");
+    document.getElementById("tool-lift").className = "sim-tool-btn" + (simState.liftLids ? " active" : "");
+    document.getElementById("tool-ask").className = "sim-tool-btn" + (simState.speechVisible ? " active" : "");
+    document.getElementById("tool-htest").className = "sim-dir-btn" + (simState.htestActive ? " active" : "");
+    document.getElementById("tool-htest").textContent = simState.htestActive ? "■ Stop H-Test" : "▶ Auto H-Test";
+
+    var stage = document.getElementById("sim-stage");
+    stage.classList.toggle("dim-room", simState.dimRoom);
+    document.getElementById("tool-room").textContent = simState.dimRoom ? "☀ Bright Room" : "☾ Dim Room";
+    document.getElementById("tool-angle").textContent = ANGLE_MODES[simState.angleIdx].label;
+
+    // Highlight matching quick gaze button
+    document.querySelectorAll(".sim-dir-btn[data-gx]").forEach(function (b) {
+      var bx = Number(b.getAttribute("data-gx"));
+      var by = Number(b.getAttribute("data-gy"));
+      var match = !simState.htestActive && !simState.nearTarget && Math.abs(simState.targetGx - bx) < 0.25 && Math.abs(simState.targetGy - by) < 0.25;
+      b.classList.toggle("active", match);
+    });
+
+    // Status pill text
+    var gazeDesc = "Primary gaze";
+    if (simState.nearTarget) {
+      gazeDesc = "Near target (accommodation)";
+    } else if (simState.htestActive) {
+      gazeDesc = "Auto H-Test running";
+    } else {
+      var v = simState.targetGy < -0.3 ? "Up" : simState.targetGy > 0.3 ? "Down" : "";
+      var h = simState.targetGx > 0.3 ? "Pt's Right" : simState.targetGx < -0.3 ? "Pt's Left" : "";
+      if (v && h) gazeDesc = v + " + " + h;
+      else if (v) gazeDesc = v + " gaze";
+      else if (h) gazeDesc = h + " gaze";
+    }
+    var lightDesc = simState.swinging
+      ? ("Swinging light → " + (simState.lightEye === "od" ? "OD" : "OS"))
+      : (simState.lightEye === "od" ? "Light on OD" : simState.lightEye === "os" ? "Light on OS" : (simState.dimRoom ? "Dim room" : "Bright room"));
+    document.getElementById("sim-status-pill").textContent = gazeDesc + " · " + lightDesc;
+
+    // Update patient speech bubble if open
+    var speechEl = document.getElementById("sim-speech");
+    if (simState.speechVisible) {
+      var model = getActiveSimModel();
+      document.getElementById("sim-speech-text").textContent = model.diplopiaMsg(simState.curGx, simState.curGy, simState.liftLids);
+      speechEl.hidden = false;
+    } else {
+      speechEl.hidden = true;
+    }
+  }
+
+  function stopSwing() {
+    simState.swinging = false;
+    if (simState.swingTimer) {
+      clearInterval(simState.swingTimer);
+      simState.swingTimer = null;
+    }
+  }
+
+  function loadCase(caseId, isMystery) {
+    stopSwing();
+    simState.mode = caseId;
+    simState.mystery = Boolean(isMystery);
+    simState.revealed = false;
+    simState.lightEye = "none";
+    simState.nearTarget = false;
+    simState.liftLids = false;
+    simState.htestActive = false;
+    simState.speechVisible = false;
+    simState.targetGx = 0;
+    simState.targetGy = 0;
+    document.getElementById("sim-feedback").hidden = true;
+    populateCaseSelect();
+    updateSimControlsUI();
+  }
+
+  function buildCheckFeedback() {
+    var c = getActiveCase();
+    if (!c) return;
+    var exp = c.expected;
+    var checks = [];
+
+    function addCheck(label, pass, expectedText) {
+      checks.push({ label: label, pass: pass, expectedText: expectedText });
+    }
+
+    // 1. Pupil sizes (within 1mm tolerance)
+    var odSizeOk = state.pupils.od.size !== null && Math.abs(state.pupils.od.size - exp.pupils.od.size) <= 1;
+    var osSizeOk = state.pupils.os.size !== null && Math.abs(state.pupils.os.size - exp.pupils.os.size) <= 1;
+    addCheck("Pupil Size", odSizeOk && osSizeOk, "OD " + exp.pupils.od.size + "→" + exp.pupils.od.lightSize + " mm, OS " + exp.pupils.os.size + "→" + exp.pupils.os.lightSize + " mm");
+
+    // 2. Light reactions
+    var reactOk =
+      state.pupils.od.direct === exp.pupils.od.direct &&
+      state.pupils.os.direct === exp.pupils.os.direct &&
+      (state.pupils.od.consensual === exp.pupils.od.consensual || state.pupils.od.consensual === null) &&
+      (state.pupils.os.consensual === exp.pupils.os.consensual || state.pupils.os.consensual === null);
+    addCheck("Light Reaction", reactOk, "OD " + exp.pupils.od.direct + "/" + exp.pupils.od.consensual + ", OS " + exp.pupils.os.direct + "/" + exp.pupils.os.consensual);
+
+    // 3. RAPD
+    addCheck("RAPD", state.pupils.rapd === exp.pupils.rapd, exp.pupils.rapd === "absent" ? "Absent" : "Present " + exp.pupils.rapd);
+
+    // 4. Accommodation
+    addCheck("Accommodation", state.pupils.accommodation === exp.pupils.accommodation, exp.pupils.accommodation);
+
+    // 5. EOM Gaze
+    var userOdLim = GAZE_IDS.filter(function (id) { return state.eom.gaze.od[id] === "limited"; });
+    var userOsLim = GAZE_IDS.filter(function (id) { return state.eom.gaze.os[id] === "limited"; });
+    var userAnyGaze = GAZE_IDS.some(function (id) { return state.eom.gaze.od[id] !== null || state.eom.gaze.os[id] !== null; });
+
+    function sameSet(a, b) {
+      if (a.length !== b.length) return false;
+      return a.every(function (v) { return b.indexOf(v) !== -1; });
+    }
+    var gazeOk = userAnyGaze && sameSet(userOdLim, exp.eom.odLimited) && sameSet(userOsLim, exp.eom.osLimited);
+    var gazeExpText = (exp.eom.odLimited.length === 0 && exp.eom.osLimited.length === 0)
+      ? "Full (EOMI)"
+      : [
+          exp.eom.odLimited.length ? "OD limited: " + exp.eom.odLimited.join(", ") : "OD full",
+          exp.eom.osLimited.length ? "OS limited: " + exp.eom.osLimited.join(", ") : "OS full"
+        ].join("; ");
+    addCheck("Extraocular Gaze", gazeOk, gazeExpText);
+
+    // 6. Nystagmus
+    addCheck("Nystagmus", state.eom.nystagmus === exp.eom.nystagmus, exp.eom.nystagmus);
+
+    // 7. Ptosis
+    addCheck("Ptosis", state.eom.ptosis === exp.eom.ptosis, exp.eom.ptosis);
+
+    // 8. Double Vision
+    addCheck("Double Vision", state.eom.diplopia === exp.eom.diplopia, exp.eom.diplopia === "yes" ? "Reported" : "None");
+
+    var matched = checks.filter(function (x) { return x.pass; }).length;
+
+    document.getElementById("sim-fb-title").textContent = c.diagnosis;
+    var scorePill = document.getElementById("sim-fb-score");
+    scorePill.textContent = matched + " / " + checks.length + " matched";
+    scorePill.className = "sim-score-pill" + (matched === checks.length ? " perfect" : "");
+    document.getElementById("sim-fb-pearl").textContent = c.pearl;
+
+    var list = document.getElementById("sim-fb-list");
+    list.innerHTML = "";
+    checks.forEach(function (ch) {
+      list.appendChild(el("li", { className: "sim-check-item " + (ch.pass ? "ok" : "miss") }, [
+        el("strong", { textContent: ch.pass ? "✓" : "✗" }),
+        el("span", { textContent: ch.label + ": " + ch.expectedText })
+      ]));
+    });
+  }
+
+  function fillCardsFromActiveCase() {
+    var c = getActiveCase();
+    if (!c) return;
+    var exp = c.expected;
+    state.pupils.od = Object.assign({}, exp.pupils.od);
+    state.pupils.os = Object.assign({}, exp.pupils.os);
+    state.pupils.rapd = exp.pupils.rapd;
+    state.pupils.accommodation = exp.pupils.accommodation;
+
+    GAZE_IDS.forEach(function (id) {
+      state.eom.gaze.od[id] = exp.eom.odLimited.indexOf(id) !== -1 ? "limited" : "full";
+      state.eom.gaze.os[id] = exp.eom.osLimited.indexOf(id) !== -1 ? "limited" : "full";
+    });
+    state.eom.nystagmus = exp.eom.nystagmus;
+    state.eom.ptosis = exp.eom.ptosis;
+    state.eom.diplopia = exp.eom.diplopia;
+
+    renderAll();
+    if (simState.revealed) buildCheckFeedback();
+  }
+
+  /* ---- Pointer dragging on 3D stage ---- */
+  var stageEl = document.getElementById("sim-stage");
+  var canvasEl = document.getElementById("sim-gl");
+
+  function setTargetFromPointer(clientX, clientY) {
+    var rect = canvasEl.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    var nx = ((clientX - rect.left) / rect.width) * 2 - 1;   // -1 left .. +1 right
+    var ny = ((clientY - rect.top) / rect.height) * 2 - 1;   // -1 top .. +1 bottom
+    // Screen left = +gx (Patient's Right), screen right = -gx (Patient's Left)
+    var gx = Math.max(-1, Math.min(1, -nx / 0.78));
+    var gy = Math.max(-1, Math.min(1, ny / 0.72));
+    simState.htestActive = false;
+    simState.nearTarget = false;
+    simState.targetGx = gx;
+    simState.targetGy = gy;
+    updateSimControlsUI();
+  }
+
+  stageEl.addEventListener("pointerdown", function (ev) {
+    simState.dragging = true;
+    if (stageEl.setPointerCapture) {
+      try { stageEl.setPointerCapture(ev.pointerId); } catch (e) {}
+    }
+    setTargetFromPointer(ev.clientX, ev.clientY);
+  });
+
+  stageEl.addEventListener("pointermove", function (ev) {
+    if (!simState.dragging) return;
+    setTargetFromPointer(ev.clientX, ev.clientY);
+  });
+
+  function endDrag() {
+    simState.dragging = false;
+  }
+  stageEl.addEventListener("pointerup", endDrag);
+  stageEl.addEventListener("pointercancel", endDrag);
+
+  /* ---- Simulator buttons ---- */
+  document.getElementById("sim-case-select").addEventListener("change", function (ev) {
+    if (ev.target.value === "__mystery__") return;
+    loadCase(ev.target.value, false);
+  });
+
+  document.getElementById("btn-mystery-case").addEventListener("click", function () {
+    var pool = PRACTICE_CASES.filter(function (c) { return c.id !== simState.mode; });
+    var pick = pool[Math.floor(Math.random() * pool.length)];
+    // Clear exam cards so learner starts fresh on the mystery case
+    state = createInitialState();
+    document.getElementById("pupil-notes").value = "";
+    document.getElementById("eom-notes").value = "";
+    renderAll();
+    loadCase(pick.id, true);
+  });
+
+  document.getElementById("btn-next-mystery").addEventListener("click", function () {
+    document.getElementById("btn-mystery-case").click();
+  });
+
+  document.getElementById("btn-check-case").addEventListener("click", function () {
+    if (simState.mode === "sandbox") return;
+    simState.revealed = !simState.revealed;
+    var fb = document.getElementById("sim-feedback");
+    if (simState.revealed) {
+      populateCaseSelect();
+      buildCheckFeedback();
+      fb.hidden = false;
+    } else {
+      fb.hidden = true;
+    }
+    updateSimControlsUI();
+  });
+
+  document.getElementById("btn-fill-from-case").addEventListener("click", fillCardsFromActiveCase);
+
+  document.getElementById("tool-light-od").addEventListener("click", function () {
+    stopSwing();
+    simState.lightEye = simState.lightEye === "od" ? "none" : "od";
+    updateSimControlsUI();
+  });
+
+  document.getElementById("tool-light-os").addEventListener("click", function () {
+    stopSwing();
+    simState.lightEye = simState.lightEye === "os" ? "none" : "os";
+    updateSimControlsUI();
+  });
+
+  document.getElementById("tool-swing").addEventListener("click", function () {
+    if (simState.swinging) {
+      stopSwing();
+      simState.lightEye = "none";
+    } else {
+      simState.swinging = true;
+      simState.lightEye = "os"; // start on OS then swing to OD
+      simState.swingTimer = setInterval(function () {
+        simState.lightEye = simState.lightEye === "os" ? "od" : "os";
+        updateSimControlsUI();
+      }, 1450);
+    }
+    updateSimControlsUI();
+  });
+
+  document.getElementById("tool-near").addEventListener("click", function () {
+    simState.nearTarget = !simState.nearTarget;
+    if (simState.nearTarget) {
+      simState.htestActive = false;
+      simState.targetGx = 0;
+      simState.targetGy = 0;
+    }
+    updateSimControlsUI();
+  });
+
+  document.getElementById("tool-lift").addEventListener("click", function () {
+    simState.liftLids = !simState.liftLids;
+    updateSimControlsUI();
+  });
+
+  document.getElementById("tool-ask").addEventListener("click", function () {
+    simState.speechVisible = !simState.speechVisible;
+    updateSimControlsUI();
+  });
+
+  document.getElementById("tool-room").addEventListener("click", function () {
+    simState.dimRoom = !simState.dimRoom;
+    updateSimControlsUI();
+  });
+
+  document.getElementById("tool-angle").addEventListener("click", function () {
+    simState.angleIdx = (simState.angleIdx + 1) % ANGLE_MODES.length;
+    updateSimControlsUI();
+  });
+
+  document.getElementById("tool-htest").addEventListener("click", function () {
+    simState.htestActive = !simState.htestActive;
+    if (simState.htestActive) {
+      simState.nearTarget = false;
+      simState.htestStart = performance.now();
+    } else {
+      simState.targetGx = 0;
+      simState.targetGy = 0;
+    }
+    updateSimControlsUI();
+  });
+
+  document.querySelectorAll(".sim-dir-btn[data-gx]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      simState.htestActive = false;
+      simState.nearTarget = false;
+      simState.targetGx = Number(btn.getAttribute("data-gx"));
+      simState.targetGy = Number(btn.getAttribute("data-gy"));
+      updateSimControlsUI();
+    });
+  });
+
+  // H-test waypoints (smooth clinical H pattern)
+  var HTEST_POINTS = [
+    [0, 0], [1, 0], [1, -1], [1, 1], [1, 0],
+    [0, 0], [-1, 0], [-1, -1], [-1, 1], [-1, 0],
+    [0, 0], [0, -1], [0, 1], [0, 0]
+  ];
+
+  /* ---- Real-time 3D WebGL Anatomical Eye Renderer ---- */
+  var glRenderer = (function initWebGL3D() {
+    var gl = canvasEl.getContext("webgl", { antialias: true, alpha: false, powerPreference: "high-performance" }) ||
+             canvasEl.getContext("experimental-webgl", { antialias: true, alpha: false });
+    if (!gl) return null;
+
+    var vsSrc = [
+      "attribute vec2 aPos;",
+      "void main() { gl_Position = vec4(aPos, 0.0, 1.0); }"
+    ].join("\n");
+
+    var fsSrc = [
+      "precision highp float;",
+      "uniform vec2 uRes;",
+      "uniform float uCamYaw;",
+      "uniform vec3 uOdRot;",
+      "uniform vec3 uOsRot;",
+      "uniform vec2 uPupilMm;",
+      "uniform vec2 uShape;",
+      "uniform vec2 uLid;",
+      "uniform vec2 uLight;",
+      "uniform float uRoomBright;",
+      "",
+      "const float EYE_X = 0.62;",
+      "const float EYE_R = 0.42;",
+      "",
+      "float hash21(vec2 p) {",
+      "  p = fract(p * vec2(123.34, 456.21));",
+      "  p += dot(p, p + 45.32);",
+      "  return fract(p.x * p.y);",
+      "}",
+      "",
+      "float noise2(vec2 p) {",
+      "  vec2 i = floor(p);",
+      "  vec2 f = fract(p);",
+      "  vec2 u = f * f * (3.0 - 2.0 * f);",
+      "  float a = hash21(i);",
+      "  float b = hash21(i + vec2(1.0, 0.0));",
+      "  float c = hash21(i + vec2(0.0, 1.0));",
+      "  float d = hash21(i + vec2(1.0, 1.0));",
+      "  return mix(mix(a, b, u.x), mix(c, d, u.x), u.y);",
+      "}",
+      "",
+      "float fbm(vec2 p) {",
+      "  float v = 0.0;",
+      "  float amp = 0.5;",
+      "  for (int i = 0; i < 4; i++) {",
+      "    v += amp * noise2(p);",
+      "    p = p * 2.03 + vec2(17.1, 31.7);",
+      "    amp *= 0.5;",
+      "  }",
+      "  return v;",
+      "}",
+      "",
+      "// Palpebral fissure helper: returns vec4(dOpen, dTop, dBot, uNasalNorm)",
+      "vec4 eyeOpening(vec2 p, float cx, float side, float lid) {",
+      "  float ex = p.x - cx;",
+      "  float ey = p.y;",
+      "  // u > 0 is nasal/medial (toward nose bridge), u < 0 is lateral/temporal",
+      "  float u = ex * (-side);",
+      "  float W = 0.375;",
+      "  float un = clamp(u / W, -1.0, 1.0);",
+      "  float arch = pow(max(0.0, 1.0 - un * un), 0.74);",
+      "  float yMid = -0.022 * un;",
+      "  // Alert, natural upper eyelid arch just kissing upper iris limbus",
+      "  float yTopOpen = yMid + 0.232 * arch * (1.0 + 0.08 * un);",
+      "  float yBot = yMid - 0.162 * arch * (1.0 - 0.06 * un);",
+      "  float yTop = mix(yTopOpen, yBot - 0.008, clamp(lid, 0.0, 1.0));",
+      "  float dTop = yTop - ey;",
+      "  float dBot = ey - yBot;",
+      "  float dHoriz = (W - abs(u)) * 1.15;",
+      "  float dOpen = min(min(dTop, dBot), dHoriz);",
+      "  return vec4(dOpen, dTop, dBot, un);",
+      "}",
+      "",
+      "// Smooth 3D sculpted periorbital face heightfield z = faceZ(x, y)",
+      "float faceZ(vec2 p) {",
+      "  // Base curved head surface",
+      "  float z = 0.345 - 0.115 * p.x * p.x - 0.085 * p.y * p.y;",
+      "  // Sculpted 3D nose bridge rising cleanly between the eyes",
+      "  float noseWidth = mix(0.18, 0.23, smoothstep(0.35, -0.45, p.y));",
+      "  float noseRidge = exp(-pow(p.x / noseWidth, 2.0)) * smoothstep(0.55, -0.30, p.y);",
+      "  z += 0.235 * noseRidge;",
+      "  // Forehead / glabella plane",
+      "  z += 0.060 * smoothstep(0.18, 0.56, p.y);",
+      "  // Brow ridges arching over each orbit",
+      "  float bxL = (p.x + EYE_X) / 0.52;",
+      "  float bxR = (p.x - EYE_X) / 0.52;",
+      "  float browY_L = 0.395 - 0.075 * bxL * bxL;",
+      "  float browY_R = 0.395 - 0.075 * bxR * bxR;",
+      "  float brow = exp(-pow((p.y - browY_L) / 0.125, 2.0) - bxL * bxL * 0.65)",
+      "             + exp(-pow((p.y - browY_R) / 0.125, 2.0) - bxR * bxR * 0.65);",
+      "  z += 0.082 * brow;",
+      "  // Smooth zygomatic / cheek plane below the orbits (eliminates puffy lower bubble)",
+      "  float cheek = exp(-pow((abs(p.x) - 0.68) / 0.52, 2.0)) * smoothstep(-0.08, -0.34, p.y);",
+      "  z += 0.095 * cheek;",
+      "  // Orbital sockets + natural 3D upper/lower eyelids",
+      "  for (int i = 0; i < 2; i++) {",
+      "    float side = (i == 0) ? -1.0 : 1.0;",
+      "    float cx = side * EYE_X;",
+      "    float lid = (i == 0) ? uLid.x : uLid.y;",
+      "    vec2 d = p - vec2(cx, 0.0);",
+      "    // Asymmetric orbital depression (deeper superiorly & nasally, soft inferiorly)",
+      "    vec2 dOrb = vec2(d.x * 1.05, (d.y - 0.04) * 1.35);",
+      "    z -= 0.068 * exp(-dot(dOrb, dOrb) / 0.19);",
+      "    // Gentle curved eyelid dome over the globe, tapering smoothly into cheek below",
+      "    float r2 = dot(d, d);",
+      "    float domeR = 0.445;",
+      "    if (r2 < domeR * domeR) {",
+      "      float domeZ = sqrt(domeR * domeR - r2);",
+      "      float upperWeight = smoothstep(-0.24, 0.06, d.y);",
+      "      float radialBlend = smoothstep(domeR, 0.22, sqrt(r2));",
+      "      z = mix(z, max(z, domeZ), radialBlend * mix(0.28, 0.88, upperWeight));",
+      "    }",
+      "    // Palpebral fissure rim bevel & supratarsal upper eyelid crease",
+      "    vec4 op = eyeOpening(p, cx, side, lid);",
+      "    // Thick 3D eyelid margin curving cleanly inward toward the globe",
+      "    float rimBevel = smoothstep(-0.036, 0.004, op.x);",
+      "    z -= 0.030 * rimBevel * rimBevel;",
+      "    // Crisp supratarsal upper eyelid crease above upper lid arch",
+      "    float creaseDist = abs(op.y + mix(0.072, 0.040, lid));",
+      "    float creaseMask = smoothstep(0.42, 0.16, abs(d.x)) * step(op.y, 0.01);",
+      "    z -= 0.022 * exp(-pow(creaseDist / 0.024, 2.0)) * creaseMask;",
+      "    // Very subtle natural lower eyelid crease",
+      "    float lowCrease = exp(-pow((op.z + 0.075) / 0.036, 2.0)) * smoothstep(0.36, 0.14, abs(d.x));",
+      "    z -= 0.008 * lowCrease;",
+      "  }",
+      "  return z;",
+      "}",
+      "",
+      "vec3 faceNormal(vec2 p) {",
+      "  float e = 0.0045;",
+      "  float gx = faceZ(p + vec2(e, 0.0)) - faceZ(p - vec2(e, 0.0));",
+      "  float gy = faceZ(p + vec2(0.0, e)) - faceZ(p - vec2(0.0, e));",
+      "  return normalize(vec3(-gx, -gy, 2.0 * e));",
+      "}",
+      "",
+      "// Ray-sphere intersection (nearest positive t, or -1.0)",
+      "float raySphere(vec3 ro, vec3 rd, vec3 center, float rad) {",
+      "  vec3 oc = ro - center;",
+      "  float b = dot(oc, rd);",
+      "  float c = dot(oc, oc) - rad * rad;",
+      "  float h = b * b - c;",
+      "  if (h < 0.0) return -1.0;",
+      "  return -b - sqrt(h);",
+      "}",
+      "",
+      "// Rotate surface normal into local eye space using inverse (yaw, pitch, roll)",
+      "vec3 toEyeLocal(vec3 n, vec3 rot) {",
+      "  float cy = cos(rot.x), sy = sin(rot.x);",
+      "  vec3 a = vec3(cy * n.x + sy * n.z, n.y, -sy * n.x + cy * n.z);",
+      "  float cp = cos(rot.y), sp = sin(rot.y);",
+      "  vec3 b = vec3(a.x, cp * a.y - sp * a.z, sp * a.y + cp * a.z);",
+      "  float cr = cos(rot.z), sr = sin(rot.z);",
+      "  return vec3(cr * b.x - sr * b.y, sr * b.x + cr * b.y, b.z);",
+      "}",
+      "",
+      "vec3 shadeEyeball(vec3 P, vec3 V, vec3 center, vec3 rot, float pupilMm, float shapeCode, vec4 op, float side, float ownLight) {",
+      "  vec3 N = normalize(P - center);",
+      "  vec3 L = toEyeLocal(N, rot);",
+      "  vec3 Vloc = toEyeLocal(V, rot);",
+      "  float r = length(L.xy);",
+      "  float irisR = 0.495;",
+      "",
+      "  // Corneal dome bulge normal (slightly steeper sphere over iris)",
+      "  float corneaMask = smoothstep(irisR + 0.04, irisR - 0.05, r);",
+      "  vec3 Ncornea = normalize(N + vec3(L.x, L.y, 0.0) * 0.24 * corneaMask);",
+      "",
+      "  // Anterior chamber refractive parallax for recessed iris & pupil",
+      "  vec2 pIris = L.xy - Vloc.xy * 0.068 * corneaMask;",
+      "  float ri = length(pIris);",
+      "  float ang = atan(pIris.y, pIris.x);",
+      "",
+      "  // Pupil radius mapped accurately from 1..8 mm into iris coordinates",
+      "  float mmNorm = clamp((pupilMm - 1.0) / 7.0, 0.0, 1.0);",
+      "  float rPupil = mix(0.068, 0.395, mmNorm);",
+      "",
+      "  // Pupil shape distance (<= 0 inside pupil)",
+      "  float pupilDist = ri - rPupil;",
+      "  if (shapeCode > 0.5 && shapeCode < 1.5) {",
+      "    // Oval",
+      "    pupilDist = length(vec2(pIris.x / 0.78, pIris.y / 1.18)) - rPupil;",
+      "  } else if (shapeCode >= 1.5 && shapeCode < 2.5) {",
+      "    // Irregular",
+      "    float wob = 1.0 + 0.11 * sin(ang * 3.0 + 0.5) + 0.07 * cos(ang * 5.0 - 0.8) + 0.05 * sin(ang * 7.0);",
+      "    pupilDist = ri - rPupil * wob;",
+      "  } else if (shapeCode >= 2.5) {",
+      "    // Keyhole (inferior surgical coloboma at 6 o'clock)",
+      "    float coloboma = max(abs(pIris.x) - rPupil * 0.44, max(pIris.y, -pIris.y - rPupil * 1.72));",
+      "    pupilDist = min(ri - rPupil, coloboma);",
+      "  }",
+      "  float insidePupil = 1.0 - smoothstep(-0.012, 0.012, pupilDist);",
+      "",
+      "  // Multi-layered anatomical blue-hazel iris texture",
+      "  float irisSpan = clamp((ri - rPupil) / max(0.05, irisR - rPupil), 0.0, 1.0);",
+      "  float fiber1 = sin(ang * 36.0 + fbm(vec2(ang * 4.0, ri * 14.0)) * 5.0);",
+      "  float fiber2 = fbm(vec2(cos(ang) * 7.0 + sin(ang) * 7.0, ri * 18.0));",
+      "  float crypts = fbm(vec2(ang * 5.5, ri * 22.0));",
+      "  vec3 colOuter = vec3(0.08, 0.21, 0.36);",
+      "  vec3 colMid   = vec3(0.18, 0.44, 0.66);",
+      "  vec3 colLight = vec3(0.45, 0.70, 0.86);",
+      "  vec3 colAmber = vec3(0.68, 0.52, 0.28);",
+      "  vec3 irisCol = mix(colMid, colOuter, smoothstep(0.35, 0.96, irisSpan));",
+      "  irisCol = mix(irisCol, colLight, (0.5 + 0.5 * fiber1) * 0.42 * (1.0 - irisSpan * 0.55));",
+      "  irisCol *= (0.76 + 0.44 * crypts);",
+      "  // Warm collarette ring around pupil border",
+      "  float collarette = exp(-pow((irisSpan - 0.20) / 0.14, 2.0));",
+      "  irisCol = mix(irisCol, colAmber, collarette * (0.48 + 0.35 * fiber2));",
+      "  // Dark limbal ring at outer edge of iris",
+      "  float limbus = smoothstep(0.78, 0.99, irisSpan);",
+      "  irisCol = mix(irisCol, vec3(0.05, 0.11, 0.19), limbus * 0.78);",
+      "  // Darken slightly right around pupil sphincter",
+      "  irisCol *= mix(0.65, 1.0, smoothstep(0.0, 0.10, irisSpan));",
+      "",
+      "  // Sclera shading with realistic warmth & subtle peripheral micro-vessels",
+      "  vec3 scleraCol = vec3(0.95, 0.94, 0.92);",
+      "  float cornerPink = smoothstep(0.45, 0.95, abs(op.w));",
+      "  scleraCol = mix(scleraCol, vec3(0.93, 0.78, 0.76), cornerPink * 0.42);",
+      "  // Subtle delicate conjunctival capillaries toward periphery",
+      "  float veinField = abs(fbm(L.xy * vec2(11.0, 17.0) + vec2(side * 3.1, 1.4)) - 0.5);",
+      "  float veins = smoothstep(0.032, 0.006, veinField) * smoothstep(irisR + 0.05, irisR + 0.35, r);",
+      "  scleraCol = mix(scleraCol, vec3(0.78, 0.34, 0.34), veins * 0.32);",
+      "",
+      "  // Blend sclera -> limbus -> iris -> jet-black recessed pupil",
+      "  float irisAlpha = smoothstep(irisR + 0.022, irisR - 0.018, ri) * step(0.0, L.z);",
+      "  vec3 baseCol = mix(scleraCol, irisCol, irisAlpha);",
+      "  baseCol = mix(baseCol, vec3(0.015, 0.018, 0.024), insidePupil * irisAlpha);",
+      "",
+      "  // Moist pink medial caruncle tucked inside nasal canthus",
+      "  float caruncleMask = smoothstep(0.74, 0.92, op.w) * smoothstep(0.11, 0.02, abs(P.y + 0.02));",
+      "  vec3 caruncleCol = vec3(0.84, 0.48, 0.47);",
+      "  baseCol = mix(baseCol, caruncleCol, caruncleMask * 0.88);",
+      "",
+      "  // 3D Lighting: Key + Cool Fill + Dynamic Penlight",
+      "  vec3 Lkey = normalize(vec3(-0.32, 0.74, 0.92));",
+      "  vec3 Lfill = normalize(vec3(0.65, -0.25, 0.75));",
+      "  float amb = mix(0.28, 0.56, uRoomBright);",
+      "  float keyAmt = mix(0.46, 0.78, uRoomBright);",
+      "",
+      "  float diffKey = max(dot(N, Lkey), 0.0);",
+      "  float diffFill = max(dot(N, Lfill), 0.0);",
+      "  vec3 lightSum = vec3(amb * 0.95, amb * 0.98, amb * 1.05)",
+      "                + vec3(1.0, 0.98, 0.95) * diffKey * keyAmt",
+      "                + vec3(0.72, 0.86, 1.0) * diffFill * 0.22;",
+      "",
+      "  // Dynamic 3D penlight illuminating eye & concave iris caustic",
+      "  vec3 penPosOd = vec3(-EYE_X, -0.02, 1.32);",
+      "  vec3 penPosOs = vec3( EYE_X, -0.02, 1.32);",
+      "  vec3 penSpec = vec3(0.0);",
+      "  for (int k = 0; k < 2; k++) {",
+      "    float pInt = (k == 0) ? uLight.x : uLight.y;",
+      "    if (pInt > 0.005) {",
+      "      vec3 penPos = (k == 0) ? penPosOd : penPosOs;",
+      "      vec3 toPen = penPos - P;",
+      "      float distPen = length(toPen);",
+      "      vec3 Lpen = toPen / distPen;",
+      "      float spot = exp(-pow(length(P.xy - penPos.xy) / 0.62, 2.0));",
+      "      float pDiff = max(dot(N, Lpen), 0.0);",
+      "      lightSum += vec3(1.15, 1.02, 0.78) * pInt * spot * (0.28 + 0.95 * pDiff);",
+      "      // Concave iris caustic bounce",
+      "      float caustic = irisAlpha * (1.0 - insidePupil) * max(0.0, dot(vec2(-Lpen.x, -Lpen.y), normalize(pIris + 0.001)));",
+      "      lightSum += vec3(1.1, 0.96, 0.65) * caustic * pInt * spot * 0.42;",
+      "      // Crisp wet 3D corneal Hirschberg light reflex!",
+      "      vec3 Hpen = normalize(Lpen + V);",
+      "      float spSharp = pow(max(dot(Ncornea, Hpen), 0.0), 210.0);",
+      "      float spHalo  = pow(max(dot(Ncornea, Hpen), 0.0), 28.0);",
+      "      penSpec += vec3(1.0, 0.97, 0.86) * pInt * spot * (spSharp * 2.4 + spHalo * 0.28);",
+      "    }",
+      "  }",
+      "",
+      "  // Soft 3D cast shadow from upper eyelid & orbital rim AO onto the curved eyeball",
+      "  float topShadow = mix(0.28, 1.0, smoothstep(0.0, 0.115, op.y));",
+      "  float botAO     = mix(0.68, 1.0, smoothstep(0.0, 0.048, op.z));",
+      "  float cornerAO  = mix(0.60, 1.0, smoothstep(0.0, 0.09, op.x));",
+      "  float eyeAO = topShadow * botAO * cornerAO;",
+      "",
+      "  vec3 col = baseCol * lightSum * eyeAO;",
+      "",
+      "  // Wet corneal studio window reflection & Fresnel tear-film gloss",
+      "  vec3 Hkey = normalize(Lkey + V);",
+      "  vec3 Lwin2 = normalize(vec3(0.55, 0.48, 0.85));",
+      "  vec3 Hwin2 = normalize(Lwin2 + V);",
+      "  float specWindow = pow(max(dot(Ncornea, Hkey), 0.0), 190.0) * mix(1.35, 1.85, uRoomBright);",
+      "  float specWin2   = pow(max(dot(Ncornea, Hwin2), 0.0), 260.0) * mix(0.55, 0.85, uRoomBright);",
+      "  float specSoft   = pow(max(dot(Ncornea, Hkey), 0.0), 26.0) * 0.18;",
+      "  float fres = pow(1.0 - max(dot(Ncornea, V), 0.0), 3.6);",
+      "  vec3 specCol = vec3(0.97, 0.99, 1.0) * (specWindow * 1.45 + specWin2 + specSoft + fres * 0.28 * mix(0.6, 1.0, uRoomBright));",
+      "  // Wet lower tear meniscus glint",
+      "  float tearLine = exp(-pow((op.z - 0.012) / 0.007, 2.0)) * smoothstep(0.03, 0.12, op.x);",
+      "  specCol += vec3(0.95, 0.98, 1.0) * tearLine * 0.34;",
+      "  // Keep crisp catchlight visible while softening right under the lid shadow",
+      "  col += (specCol * mix(0.32, 1.0, smoothstep(0.0, 0.055, op.y))) + penSpec * mix(0.45, 1.0, smoothstep(0.0, 0.035, op.y));",
+      "  return col;",
+      "}",
+      "",
+      "vec3 shadeSkin(vec3 P, vec3 V, vec4 opOd, vec4 opOs) {",
+      "  vec3 N = faceNormal(P.xy);",
+      "  // Warm natural portrait skin with delicate micro-grain",
+      "  float pore = noise2(P.xy * 65.0) * 0.018 - 0.009;",
+      "  vec3 skinCol = vec3(0.89, 0.70, 0.58) + pore;",
+      "",
+      "  // Subtle natural orbital sulcus shading & warmth",
+      "  float orbL = exp(-dot(P.xy - vec2(-EYE_X, 0.04), P.xy - vec2(-EYE_X, 0.04)) / 0.16);",
+      "  float orbR = exp(-dot(P.xy - vec2( EYE_X, 0.04), P.xy - vec2( EYE_X, 0.04)) / 0.16);",
+      "  skinCol = mix(skinCol, vec3(0.76, 0.55, 0.46), clamp(orbL + orbR, 0.0, 1.0) * 0.28);",
+      "",
+      "  // Natural feathered eyebrows arched cleanly above each orbit",
+      "  for (int i = 0; i < 2; i++) {",
+      "    float side = (i == 0) ? -1.0 : 1.0;",
+      "    float bx = (P.x - side * EYE_X) * (-side); // + medial, - lateral",
+      "    float browCurve = 0.388 - 0.125 * pow((bx - 0.04) / 0.46, 2.0) + 0.022 * bx;",
+      "    float browThick = 0.042 * smoothstep(0.49, 0.14, abs(bx)) * mix(0.72, 1.12, smoothstep(-0.4, 0.35, bx));",
+      "    float browDist = abs(P.y - browCurve);",
+      "    float browMask = smoothstep(browThick, browThick * 0.22, browDist) * smoothstep(0.47, 0.28, abs(bx));",
+      "    float hairs = 0.58 + 0.42 * noise2(vec2(bx * 68.0 + P.y * 26.0, P.y * 92.0));",
+      "    skinCol = mix(skinCol, vec3(0.24, 0.17, 0.13), browMask * hairs * 0.80);",
+      "  }",
+      "",
+      "  // Smooth rich upper lash-line & soft pink lower waterline margin",
+      "  for (int i = 0; i < 2; i++) {",
+      "    vec4 op = (i == 0) ? opOd : opOs;",
+      "    float nearOpen = smoothstep(-0.036, 0.0, op.x);",
+      "    float isUpper = smoothstep(-0.012, 0.012, op.z - op.y);",
+      "    float lashStrip = smoothstep(-0.024, -0.001, op.y) * smoothstep(0.98, 0.72, abs(op.w)) * isUpper;",
+      "    skinCol = mix(skinCol, vec3(0.11, 0.08, 0.07), lashStrip * nearOpen * 0.86);",
+      "    float lowerRim = smoothstep(-0.018, -0.001, op.z) * (1.0 - isUpper) * nearOpen;",
+      "    skinCol = mix(skinCol, vec3(0.86, 0.57, 0.55), lowerRim * 0.52);",
+      "  }",
+      "",
+      "  // 3D Lighting with warm subsurface wrap",
+      "  vec3 Lkey = normalize(vec3(-0.32, 0.74, 0.92));",
+      "  vec3 Lfill = normalize(vec3(0.65, -0.25, 0.75));",
+      "  float amb = mix(0.24, 0.52, uRoomBright);",
+      "  float keyAmt = mix(0.48, 0.80, uRoomBright);",
+      "",
+      "  float ndl = dot(N, Lkey);",
+      "  float wrapDiff = max((ndl + 0.25) / 1.25, 0.0);",
+      "  float sss = exp(-pow(ndl * 2.2, 2.0)) * 0.16;",
+      "  float diffFill = max(dot(N, Lfill), 0.0);",
+      "  vec3 lightSum = vec3(amb * 0.92, amb * 0.96, amb * 1.06)",
+      "                + vec3(1.0, 0.96, 0.92) * wrapDiff * keyAmt",
+      "                + vec3(0.95, 0.42, 0.32) * sss * keyAmt",
+      "                + vec3(0.68, 0.82, 0.98) * diffFill * 0.22;",
+      "",
+      "  // Soft skin specular sheen",
+      "  vec3 Hkey = normalize(Lkey + V);",
+      "  float skinSpec = pow(max(dot(N, Hkey), 0.0), 22.0) * 0.08 * mix(0.5, 1.0, uRoomBright);",
+      "",
+      "  // 3D Penlight warm spillover on eyelids & nose bridge",
+      "  vec3 penPosOd = vec3(-EYE_X, -0.02, 1.32);",
+      "  vec3 penPosOs = vec3( EYE_X, -0.02, 1.32);",
+      "  for (int k = 0; k < 2; k++) {",
+      "    float pInt = (k == 0) ? uLight.x : uLight.y;",
+      "    if (pInt > 0.005) {",
+      "      vec3 penPos = (k == 0) ? penPosOd : penPosOs;",
+      "      vec3 Lpen = normalize(penPos - P);",
+      "      float spot = exp(-pow(length(P.xy - penPos.xy) / 0.78, 2.0));",
+      "      float pDiff = max((dot(N, Lpen) + 0.2) / 1.2, 0.0);",
+      "      lightSum += vec3(1.12, 0.96, 0.72) * pInt * spot * pDiff * 0.95;",
+      "    }",
+      "  }",
+      "",
+      "  // Soft clinical vignette around outer face edges",
+      "  float vig = smoothstep(1.92, 1.12, length(P.xy * vec2(0.86, 1.55)));",
+      "  vec3 col = skinCol * lightSum + vec3(skinSpec);",
+      "  vec3 bgCol = mix(vec3(0.06, 0.11, 0.17), vec3(0.14, 0.23, 0.33), uRoomBright);",
+      "  return mix(bgCol, col, vig);",
+      "}",
+      "",
+      "void main() {",
+      "  vec2 uv = (gl_FragCoord.xy - 0.5 * uRes) / uRes.y;",
+      "  // Orbit camera smoothly around the 3D face center",
+      "  float camDist = 3.55;",
+      "  vec3 ro = vec3(sin(uCamYaw) * camDist, 0.04, cos(uCamYaw) * camDist);",
+      "  vec3 target = vec3(0.0, 0.02, 0.12);",
+      "  vec3 fwd = normalize(target - ro);",
+      "  vec3 right = normalize(cross(fwd, vec3(0.0, 1.0, 0.0)));",
+      "  vec3 up = cross(right, fwd);",
+      "  vec3 rd = normalize(fwd * 2.55 + right * uv.x + up * uv.y);",
+      "  vec3 V = -rd;",
+      "",
+      "  // Intersect 3D sculpted face surface (heightfield ray-march + binary refinement)",
+      "  float t0 = (0.62 - ro.z) / rd.z;",
+      "  float t1 = (-0.15 - ro.z) / rd.z;",
+      "  float tPrev = t0;",
+      "  float tHit = t1;",
+      "  for (int i = 1; i <= 14; i++) {",
+      "    float t = mix(t0, t1, float(i) / 14.0);",
+      "    vec3 p = ro + rd * t;",
+      "    if (p.z <= faceZ(p.xy)) {",
+      "      float lo = tPrev;",
+      "      float hi = t;",
+      "      for (int j = 0; j < 4; j++) {",
+      "        float mid = 0.5 * (lo + hi);",
+      "        vec3 pm = ro + rd * mid;",
+      "        if (pm.z <= faceZ(pm.xy)) hi = mid; else lo = mid;",
+      "      }",
+      "      tHit = hi;",
+      "      break;",
+      "    }",
+      "    tPrev = t;",
+      "  }",
+      "  vec3 Pface = ro + rd * tHit;",
+      "  vec4 opOd = eyeOpening(Pface.xy, -EYE_X, -1.0, uLid.x);",
+      "  vec4 opOs = eyeOpening(Pface.xy,  EYE_X,  1.0, uLid.y);",
+      "",
+      "  vec3 skinCol = shadeSkin(Pface, V, opOd, opOs);",
+      "  vec3 col = skinCol;",
+      "",
+      "  // Check OD (viewer left) 3D eyeball through palpebral opening",
+      "  if (opOd.x > -0.008) {",
+      "    float tEye = raySphere(ro, rd, vec3(-EYE_X, 0.0, 0.0), EYE_R);",
+      "    if (tEye > 0.0) {",
+      "      vec3 Peye = ro + rd * tEye;",
+      "      vec4 opEye = eyeOpening(Peye.xy, -EYE_X, -1.0, uLid.x);",
+      "      vec3 eyeCol = shadeEyeball(Peye, V, vec3(-EYE_X, 0.0, 0.0), uOdRot, uPupilMm.x, uShape.x, opEye, -1.0, uLight.x);",
+      "      float mask = smoothstep(-0.006, 0.006, opOd.x);",
+      "      col = mix(skinCol, eyeCol, mask);",
+      "    }",
+      "  }",
+      "",
+      "  // Check OS (viewer right) 3D eyeball through palpebral opening",
+      "  if (opOs.x > -0.008) {",
+      "    float tEye = raySphere(ro, rd, vec3(EYE_X, 0.0, 0.0), EYE_R);",
+      "    if (tEye > 0.0) {",
+      "      vec3 Peye = ro + rd * tEye;",
+      "      vec4 opEye = eyeOpening(Peye.xy, EYE_X, 1.0, uLid.y);",
+      "      vec3 eyeCol = shadeEyeball(Peye, V, vec3(EYE_X, 0.0, 0.0), uOsRot, uPupilMm.y, uShape.y, opEye, 1.0, uLight.y);",
+      "      float mask = smoothstep(-0.006, 0.006, opOs.x);",
+      "      col = mix(skinCol, eyeCol, mask);",
+      "    }",
+      "  }",
+      "",
+      "  // Filmic tone curve + gamma",
+      "  col = col / (col + vec3(0.85));",
+      "  col = pow(clamp(col * 1.15, 0.0, 1.0), vec3(1.0 / 2.15));",
+      "  gl_FragColor = vec4(col, 1.0);",
+      "}"
+    ].join("\n");
+
+    function compile(type, src) {
+      var s = gl.createShader(type);
+      gl.shaderSource(s, src);
+      gl.compileShader(s);
+      if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) {
+        console.error("Shader compile error:", gl.getShaderInfoLog(s));
+        return null;
+      }
+      return s;
+    }
+
+    var vs = compile(gl.VERTEX_SHADER, vsSrc);
+    var fs = compile(gl.FRAGMENT_SHADER, fsSrc);
+    if (!vs || !fs) return null;
+
+    var prog = gl.createProgram();
+    gl.attachShader(prog, vs);
+    gl.attachShader(prog, fs);
+    gl.linkProgram(prog);
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) {
+      console.error("Program link error:", gl.getProgramInfoLog(prog));
+      return null;
+    }
+
+    var buf = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+
+    var aPos = gl.getAttribLocation(prog, "aPos");
+    gl.useProgram(prog);
+    gl.enableVertexAttribArray(aPos);
+    gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 0, 0);
+
+    var locs = {
+      uRes: gl.getUniformLocation(prog, "uRes"),
+      uCamYaw: gl.getUniformLocation(prog, "uCamYaw"),
+      uOdRot: gl.getUniformLocation(prog, "uOdRot"),
+      uOsRot: gl.getUniformLocation(prog, "uOsRot"),
+      uPupilMm: gl.getUniformLocation(prog, "uPupilMm"),
+      uShape: gl.getUniformLocation(prog, "uShape"),
+      uLid: gl.getUniformLocation(prog, "uLid"),
+      uLight: gl.getUniformLocation(prog, "uLight"),
+      uRoomBright: gl.getUniformLocation(prog, "uRoomBright")
+    };
+
+    return {
+      render: function (p) {
+        var dpr = Math.min(window.devicePixelRatio || 1, 2);
+        var w = Math.max(300, Math.round(canvasEl.clientWidth * dpr));
+        var h = Math.max(140, Math.round(canvasEl.clientHeight * dpr));
+        if (canvasEl.width !== w || canvasEl.height !== h) {
+          canvasEl.width = w;
+          canvasEl.height = h;
+          gl.viewport(0, 0, w, h);
+        }
+        gl.useProgram(prog);
+        gl.uniform2f(locs.uRes, w, h);
+        gl.uniform1f(locs.uCamYaw, p.camYaw);
+        gl.uniform3f(locs.uOdRot, p.od.yaw, p.od.pitch, p.od.roll);
+        gl.uniform3f(locs.uOsRot, p.os.yaw, p.os.pitch, p.os.roll);
+        gl.uniform2f(locs.uPupilMm, p.pupilOd, p.pupilOs);
+        gl.uniform2f(locs.uShape, p.shapeOd, p.shapeOs);
+        gl.uniform2f(locs.uLid, p.lidOd, p.lidOs);
+        gl.uniform2f(locs.uLight, p.lightOd, p.lightOs);
+        gl.uniform1f(locs.uRoomBright, p.roomBright);
+        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      }
+    };
+  })();
+
+  /* ---- Animation loop (60fps 3D eye tracking, pupil reflex, nystagmus, blink) ---- */
+  function animateEyes(now) {
+    var model = getActiveSimModel();
+
+    // Auto H-test path
+    if (simState.htestActive) {
+      var segDur = 1150;
+      var elapsed = (now - simState.htestStart) % (HTEST_POINTS.length * segDur);
+      var segIdx = Math.floor(elapsed / segDur);
+      var segT = (elapsed % segDur) / segDur;
+      var moveT = segT < 0.45 ? 0 : (segT - 0.45) / 0.55;
+      var p0 = HTEST_POINTS[segIdx];
+      var p1 = HTEST_POINTS[(segIdx + 1) % HTEST_POINTS.length];
+      simState.targetGx = lerp(p0[0], p1[0], moveT);
+      simState.targetGy = lerp(p0[1], p1[1], moveT);
+    }
+
+    // Smooth gaze & 3D camera orbit interpolation
+    simState.curGx += (simState.targetGx - simState.curGx) * 0.18;
+    simState.curGy += (simState.targetGy - simState.curGy) * 0.18;
+    var targetCamYaw = ANGLE_MODES[simState.angleIdx].yaw;
+    simState.curCamYaw += (targetCamYaw - simState.curCamYaw) * 0.12;
+
+    // Smooth penlight intensity transitions
+    var wantLightOd = simState.lightEye === "od" ? 1 : 0;
+    var wantLightOs = simState.lightEye === "os" ? 1 : 0;
+    simState.curLightOd += (wantLightOd - simState.curLightOd) * 0.22;
+    simState.curLightOs += (wantLightOs - simState.curLightOs) * 0.22;
+
+    // Target pupil sizes based on light reflex, room brightness, and near target
+    var ambientFactor = simState.dimRoom ? 0 : 0.35;
+    var lightDrive = 0;
+    if (simState.lightEye === "od") lightDrive = model.od.afferent;
+    else if (simState.lightEye === "os") lightDrive = model.os.afferent;
+
+    var effDriveOd = Math.min(1, Math.max(ambientFactor * model.od.afferent, lightDrive) * model.od.efferent);
+    var effDriveOs = Math.min(1, Math.max(ambientFactor * model.os.afferent, lightDrive) * model.os.efferent);
+
+    var targetPupilOd = lerp(model.od.base, model.od.light, effDriveOd);
+    var targetPupilOs = lerp(model.os.base, model.os.light, effDriveOs);
+
+    if (simState.nearTarget) {
+      targetPupilOd = Math.min(targetPupilOd, model.od.accom);
+      targetPupilOs = Math.min(targetPupilOs, model.os.accom);
+    }
+
+    // Brisk constriction vs slower dilation (realistic pupillary dynamics)
+    var rateOd = targetPupilOd < simState.curPupilOd ? 0.16 : 0.08;
+    var rateOs = targetPupilOs < simState.curPupilOs ? 0.16 : 0.08;
+    simState.curPupilOd += (targetPupilOd - simState.curPupilOd) * rateOd;
+    simState.curPupilOs += (targetPupilOs - simState.curPupilOs) * rateOs;
+
+    // Jerk nystagmus waveform (sawtooth: slow drift + crisp fast beat)
+    var nys = model.nystagmus;
+    var nysActive = false;
+    if (nys && nys.type !== "none") {
+      if (nys.trigger === "always") nysActive = true;
+      else if (nys.trigger === "left" && simState.curGx < -0.35) nysActive = true;
+      else if (nys.trigger === "right" && simState.curGx > 0.35) nysActive = true;
+      else if (nys.trigger === "horizontal" && Math.abs(simState.curGx) > 0.35) nysActive = true;
+    }
+
+    var nysSaw = 0;
+    if (nysActive) {
+      var phase = (now % 460) / 460;
+      nysSaw = phase < 0.82 ? (phase / 0.82) * 2 - 1 : 1 - ((phase - 0.82) / 0.18) * 2;
+    }
+
+    function computeEyeRot3D(eyeModel, key) {
+      var gx = simState.curGx;
+      var gy = simState.curGy;
+
+      // Apply directional limits per eye
+      var effGx = gx >= 0 ? gx * eyeModel.limits.right : gx * eyeModel.limits.left;
+      var effGy = gy <= 0 ? gy * eyeModel.limits.up : gy * eyeModel.limits.down;
+
+      // Convert patient gaze + rest offset into true 3D radians:
+      // +yaw rotates globe toward viewer LEFT (-X = Patient's Right)
+      // +pitch rotates globe UP (+Y)
+      var yaw = effGx * 0.52 - eyeModel.restX * 0.024;
+      var pitch = -effGy * 0.34 - eyeModel.restY * 0.024;
+      var roll = 0;
+
+      // Convergence on Near Target (both eyes rotate nasally)
+      if (simState.nearTarget) {
+        var conv = model.convergenceIntact ? 0.22 : (key === "od" ? 0.22 * eyeModel.limits.left : 0.22 * eyeModel.limits.right);
+        yaw += (key === "od" ? -conv : conv);
+      }
+
+      // Nystagmus overlay in 3D angles
+      if (nysActive && (nys.eye === "both" || nys.eye === key)) {
+        if (nys.type === "horizontal") {
+          var hDir = simState.curGx < -0.2 ? -1 : 1;
+          yaw += nysSaw * 0.13 * hDir;
+        } else if (nys.type === "vertical") {
+          var vAmp = 0.10 + (simState.curGy > 0.2 ? 0.04 : 0);
+          pitch += nysSaw * vAmp; // slow drift up, fast beat down
+        } else if (nys.type === "rotatory") {
+          roll = nysSaw * 0.34;
+        }
+      }
+
+      yaw = Math.max(-0.62, Math.min(0.62, yaw));
+      pitch = Math.max(-0.42, Math.min(0.42, pitch));
+      return { yaw: yaw, pitch: pitch, roll: roll };
+    }
+
+    var rotOd = computeEyeRot3D(model.od, "od");
+    var rotOs = computeEyeRot3D(model.os, "os");
+
+    // Eyelids (ptosis + natural occasional blink, overridden by Lift Lids)
+    var blinkAmt = 0;
+    if (!simState.liftLids) {
+      var sinceBlink = now - simState.lastBlink;
+      if (sinceBlink > 4600) {
+        if (sinceBlink < 4760) {
+          blinkAmt = Math.sin(((sinceBlink - 4600) / 160) * Math.PI);
+        } else {
+          simState.lastBlink = now;
+        }
+      }
+    }
+
+    var targetLidOd = simState.liftLids ? 0 : Math.max(model.od.ptosis, blinkAmt);
+    var targetLidOs = simState.liftLids ? 0 : Math.max(model.os.ptosis, blinkAmt);
+    simState.curLidOd += (targetLidOd - simState.curLidOd) * 0.24;
+    simState.curLidOs += (targetLidOs - simState.curLidOs) * 0.24;
+
+    // Render 3D WebGL frame
+    if (glRenderer) {
+      glRenderer.render({
+        camYaw: simState.curCamYaw,
+        od: rotOd,
+        os: rotOs,
+        pupilOd: simState.curPupilOd,
+        pupilOs: simState.curPupilOs,
+        shapeOd: shapeToCode(model.od.shape),
+        shapeOs: shapeToCode(model.os.shape),
+        lidOd: simState.curLidOd,
+        lidOs: simState.curLidOs,
+        lightOd: simState.curLightOd,
+        lightOs: simState.curLightOs,
+        roomBright: simState.dimRoom ? 0.0 : 1.0
+      });
+    }
+
+    // Near fixation cue vs Gaze finger target overlay (subtle when centered at rest)
+    document.getElementById("sim-near-cue").setAttribute("opacity", simState.nearTarget ? "1" : "0");
+    var targetEl = document.getElementById("sim-target");
+    var isOffCenter = Math.hypot(simState.curGx, simState.curGy) > 0.06 || simState.dragging || simState.htestActive;
+    targetEl.setAttribute("opacity", simState.nearTarget ? "0" : (isOffCenter ? "0.95" : "0.28"));
+    var tx = 300 - simState.curGx * 215;
+    var ty = 131 + simState.curGy * 90;
+    targetEl.setAttribute("transform", "translate(" + tx.toFixed(1) + "," + ty.toFixed(1) + ")");
+
+    // Live pupil mm readout (hide mm behind severe unlifted ptosis to encourage lifting lid)
+    var odReadout = (!simState.liftLids && model.od.ptosis > 0.7) ? "OD (lid closed)" : ("OD " + simState.curPupilOd.toFixed(1) + " mm");
+    var osReadout = (!simState.liftLids && model.os.ptosis > 0.7) ? "OS (lid closed)" : ("OS " + simState.curPupilOs.toFixed(1) + " mm");
+    document.getElementById("sim-mm-readout").textContent = "Live pupils: " + odReadout + " · " + osReadout;
+
+    // Keep patient speech live if open during gaze changes
+    if (simState.speechVisible) {
+      document.getElementById("sim-speech-text").textContent = model.diplopiaMsg(simState.curGx, simState.curGy, simState.liftLids);
+    }
+
+    requestAnimationFrame(animateEyes);
+  }
+
+  // Hook Start Over so simulator resets nicely too
+  var origResetHandler = document.getElementById("btn-reset");
+  origResetHandler.addEventListener("click", function () {
+    stopSwing();
+    simState.lightEye = "none";
+    simState.nearTarget = false;
+    simState.liftLids = false;
+    simState.htestActive = false;
+    simState.speechVisible = false;
+    simState.targetGx = 0;
+    simState.targetGy = 0;
+    if (simState.revealed) {
+      simState.revealed = false;
+      document.getElementById("sim-feedback").hidden = true;
+    }
+    updateSimControlsUI();
+  });
+
+  // Refresh Check panel live whenever user edits exam cards while revealed
+  var origRenderSummary = renderSummary;
+  renderSummary = function () {
+    origRenderSummary();
+    if (simState.revealed && simState.mode !== "sandbox") {
+      buildCheckFeedback();
+    }
+  };
+
+  populateCaseSelect();
+  updateSimControlsUI();
+  requestAnimationFrame(animateEyes);
+
+  // Initial render
+  renderAll();
+})();
+</script>
+</body>
+</html>
